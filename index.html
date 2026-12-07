@@ -20,45 +20,96 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="wordmark" href="index.html">Matthew Lee</a>
+  <a class="wordmark" href="index.html" aria-label="Matthew Lee, home"><span>Matthew Lee</span></a>
   <nav class="site-nav" aria-label="Main">
     <a href="index.html#work">Work</a>
     <a href="index.html#about">About</a>
-    <a href="index.html#contact">Contact</a>
+    <a class="hide-sm" href="index.html#resume">Resume</a>
+    <a class="nav-cta" href="index.html#contact">Contact</a>
   </nav>
 </div></header>
 <main id="main">
 
 <section class="hero"><div class="wrap">
+  <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time roles from January 2027, in Atlanta or remote</p>
   <h1>I make social content, websites, and small tools for businesses without a design team.</h1>
-  <p class="lede">I'm Matthew Lee, a Media &amp; Design student at Georgia Tech graduating in December 2026. I've spent the last few years doing this for my family's jewelry store in Atlanta, and I'm looking for a full-time role in digital marketing, web design, or UX.</p>
-  <div class="actions">
-    <a class="btn solid" href="#work">See my work</a>
-    <a class="btn" href="#contact">Get in touch</a>
+  <div class="hero-foot">
+    <p class="lede">I'm Matthew Lee, a Media &amp; Design student at Georgia Tech graduating in December 2026. I've spent the last few years doing this for my family's jewelry store in Atlanta, and I'm looking for a full-time role in digital marketing, web design, or UX.</p>
+    <div class="actions">
+      <a class="btn solid" href="#work">See my work</a>
+      <a class="btn" href="#resume">Get my resume</a>
+    </div>
   </div>
 </div></section>
 
-<section class="section" id="work" aria-labelledby="work-h"><div class="wrap">
-  <div class="section-head"><h2 id="work-h">Selected work</h2></div>
-  <ol class="index">
-    <li><a href="work/leo-jewelers.html">
-  <span class="name">Leo Jewelers</span>
-  <span class="what"><strong>Social content and website</strong>Instagram content and a customer website for a custom jewelry store in the Atlanta area.</span>
-  <span class="thumb type"><span style="font:inherit;color:inherit;margin:0">23.2K<span>Instagram followers</span></span></span>
-</a></li><li><a href="work/socialpulse.html">
-  <span class="name">SocialPulse</span>
-  <span class="what"><strong>Social media analytics app</strong>Turns the CSV exports from Instagram, Facebook, and TikTok into dashboards and client-ready reports.</span>
-  <span class="thumb"><img src="img/socialpulse-overview.webp" alt="SocialPulse overview dashboard" width="1600" height="1111" loading="lazy" decoding="async"></span>
-</a></li><li><a href="work/brandforge.html">
-  <span class="name">BrandForge</span>
-  <span class="what"><strong>Brand identity web app</strong>Pulls colors from a logo, builds a palette, checks contrast, pairs fonts, and exports a brand guideline.</span>
-  <span class="thumb"><img src="img/brandforge-mockups.webp" alt="BrandForge mockups view" width="1600" height="1000" loading="lazy" decoding="async"></span>
-</a></li><li><a href="work/sitelens.html">
-  <span class="name">SiteLens</span>
-  <span class="what"><strong>Website audit tool</strong>Audits any web page for speed, accessibility, SEO, mobile layout, and security, and explains each fix.</span>
-  <span class="thumb"><img src="img/sitelens-audit.webp" alt="SiteLens audit results" width="1600" height="1000" loading="lazy" decoding="async"></span>
-</a></li>
-  </ol>
+<section class="section work" id="work" aria-labelledby="work-h"><div class="wrap">
+  <div class="section-head">
+    <h2 id="work-h">Selected work</h2>
+    <p class="small">A real store's marketing, and three tools I designed for small businesses.</p>
+  </div>
+  <ul class="projects">
+    <li class="project p-leo">
+      <div class="plate">
+        <div class="plate-type" aria-hidden="true">
+          <div>
+            <p class="handle">@leojeweler</p>
+            <p class="big">23.2K</p>
+            <p class="big-label">Instagram followers, grown from zero with content built around real customers.</p>
+          </div>
+          <ul>
+            <li>Content direction<span>What to shoot and which pieces to feature</span></li>
+            <li>Customer website<span>Pricing, services, and custom orders in a few steps</span></li>
+            <li>Order lookup tool<span>Finds any past order by number</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="caption">
+        <div><h3><a href="work/leo-jewelers.html">Leo Jewelers</a></h3></div>
+        <div>
+          <p class="kind">Social content and website</p>
+          <p class="desc">Instagram content and a customer website for my family's custom jewelry store in the Atlanta area. The account grew to 23.2K followers.</p>
+          <p class="tools">Instagram, Instagram ads, Hostinger, React</p>
+        </div>
+        <span class="go" aria-hidden="true">Read case study</span>
+      </div>
+    </li>
+    <li class="project p-socialpulse">
+      <div class="plate"><img src="img/socialpulse-overview.webp" alt="SocialPulse overview dashboard" width="1600" height="1111" loading="lazy" decoding="async"></div>
+      <div class="caption">
+        <div><h3><a href="work/socialpulse.html">SocialPulse</a></h3></div>
+        <div>
+          <p class="kind">Social media analytics app</p>
+          <p class="desc">Turns the CSV exports from Instagram, Facebook, and TikTok into dashboards and client-ready reports, without asking for account access.</p>
+          <p class="tools">TypeScript, React, Express, SQLite, Recharts</p>
+        </div>
+        <span class="go" aria-hidden="true">Read case study</span>
+      </div>
+    </li>
+    <li class="project p-brandforge">
+      <div class="plate"><img src="img/brandforge-palette.webp" alt="BrandForge palette editor" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="caption">
+        <div><h3><a href="work/brandforge.html">BrandForge</a></h3></div>
+        <div>
+          <p class="kind">Brand identity web app</p>
+          <p class="desc">Pulls colors from a logo, builds a palette, checks contrast, pairs fonts, and exports a brand guideline.</p>
+          <p class="tools">React, TypeScript, Vite, jsPDF</p>
+        </div>
+        <span class="go" aria-hidden="true">Read case study</span>
+      </div>
+    </li>
+    <li class="project p-sitelens">
+      <div class="plate"><img src="img/sitelens-audit.webp" alt="SiteLens audit results" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="caption">
+        <div><h3><a href="work/sitelens.html">SiteLens</a></h3></div>
+        <div>
+          <p class="kind">Website audit tool</p>
+          <p class="desc">Audits any web page for speed, accessibility, SEO, mobile layout, and security, and explains each fix in plain words.</p>
+          <p class="tools">TypeScript, React, Playwright, axe-core</p>
+        </div>
+        <span class="go" aria-hidden="true">Read case study</span>
+      </div>
+    </li>
+  </ul>
 </div></section>
 
 <section class="section" aria-labelledby="more-h"><div class="wrap">
@@ -103,27 +154,30 @@
   </div>
 </div></section>
 
-<section class="section contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
-  <h2 id="contact-h">Let's talk.</h2>
-  <p class="lede">I'm looking for full-time roles starting January 2027, in Atlanta or remote.</p>
-  <ul class="contact-list">
-    <li><a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></li>
-    <li><a href="https://www.linkedin.com/in/seung-jun-lee-ab1a64300">LinkedIn</a></li>
-    <li><a href="https://github.com/s1ckest">GitHub</a></li>
-  </ul>
-  <div class="resumes">
-    <p class="small">Download my resume (PDF)</p>
+<section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap contact-grid">
+  <div>
+    <h2 id="contact-h">Let's talk.</h2>
+    <p class="lede">I'm looking for full-time roles starting January 2027, in Atlanta or remote. Email is the fastest way to reach me.</p>
+    <a class="email" href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a>
+    <ul class="contact-links">
+      <li><a href="https://www.linkedin.com/in/seung-jun-lee-ab1a64300">LinkedIn</a></li>
+      <li><a href="https://github.com/s1ckest">GitHub</a></li>
+    </ul>
+  </div>
+  <div class="resumes" id="resume">
+    <h3>Download my resume</h3>
     <ul>
-      <li><a class="btn" href="files/Matthew_Lee_Resume_Digital_Marketing.pdf">Marketing roles</a></li>
-      <li><a class="btn" href="files/Matthew_Lee_Resume_Web_UX_Design.pdf">Web and UX roles</a></li>
-      <li><a class="btn" href="files/Matthew_Lee_Resume_Creative_Technology.pdf">Creative tech roles</a></li>
+      <li><a href="files/Matthew_Lee_Resume_Digital_Marketing.pdf"><strong>Digital marketing</strong><span class="what">Social content, campaigns, and analytics</span><span class="file">PDF</span></a></li>
+      <li><a href="files/Matthew_Lee_Resume_Web_UX_Design.pdf"><strong>Web and UX design</strong><span class="what">Websites, prototypes, and user flows</span><span class="file">PDF</span></a></li>
+      <li><a href="files/Matthew_Lee_Resume_Creative_Technology.pdf"><strong>Creative technology</strong><span class="what">Tools and apps I've designed and built</span><span class="file">PDF</span></a></li>
     </ul>
   </div>
 </div></section>
 
 </main>
-<footer class="site-foot"><div class="wrap small">
-  Seung Jun (Matthew) Lee, Atlanta, Georgia. Built in HTML and CSS with Claude Code.
+<footer class="site-foot"><div class="wrap">
+  <span>Seung Jun (Matthew) Lee, Atlanta, Georgia</span>
+  <span>Built in HTML and CSS with Claude Code</span>
 </div></footer>
 </body>
 </html>

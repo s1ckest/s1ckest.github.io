@@ -17,14 +17,15 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
 </head>
-<body>
+<body class="p-sitelens">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="wordmark" href="../index.html">Matthew Lee</a>
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home"><span>Matthew Lee</span></a>
   <nav class="site-nav" aria-label="Main">
     <a href="../index.html#work" aria-current="page">Work</a>
     <a href="../index.html#about">About</a>
-    <a href="../index.html#contact">Contact</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a class="nav-cta" href="../index.html#contact">Contact</a>
   </nav>
 </div></header>
 <main id="main">
@@ -34,7 +35,7 @@
   <h1>SiteLens</h1>
   <p class="lede">A website audit tool for designers, marketers, and small business owners. Enter a URL and it loads the page in a real browser, then reports on performance, accessibility, SEO, mobile layout, and security, with a plain explanation of each problem and how to fix it.</p>
   <dl class="meta"><div><dt>Role</dt><dd>Design and development (AI-assisted)</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built with</dt><dd>TypeScript, React, Vite, Express, Playwright, axe-core</dd></div><div><dt>Code</dt><dd><a href="https://github.com/s1ckest/sitelens">GitHub repository</a></dd></div></dl>
-  <figure class="shot"><img src="../img/sitelens-audit.webp" alt="SiteLens audit result with a health score of 59 and scores for five categories" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>An audit of the test site that ships with SiteLens, which has problems added on purpose. Scores are broken down by category, followed by Core Web Vitals.</figcaption></figure>
+  <figure class="shot lead"><div class="frame"><img src="../img/sitelens-audit.webp" alt="SiteLens audit result with a health score of 59 and scores for five categories" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>An audit of the test site that ships with SiteLens, which has problems added on purpose. Scores are broken down by category, followed by Core Web Vitals.</figcaption></figure>
 </div></header>
 <div class="wrap case-body">
   <div class="prose">
@@ -54,10 +55,11 @@
     <p>I defined what each check should report and how findings should be worded, built it with AI coding tools, and tested it against a sample site with known problems to make sure every check fires when it should.</p>
   </div>
 </div>
-<div class="wrap next"><p class="small">Next project</p><a href="leo-jewelers.html">Leo Jewelers</a></div>
+<div class="wrap"><div class="next p-leo"><a href="leo-jewelers.html"><span><span class="small">Next project</span><strong>Leo Jewelers</strong></span><span class="go" aria-hidden="true">View project</span></a></div></div>
 </main>
-<footer class="site-foot"><div class="wrap small">
-  Seung Jun (Matthew) Lee, Atlanta, Georgia. Built in HTML and CSS with Claude Code.
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/seung-jun-lee-ab1a64300">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
 </div></footer>
 </body>
 </html>
