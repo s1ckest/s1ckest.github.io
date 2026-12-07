@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrandForge: Brand identity web app | Matthew Lee</title>
+<meta name="description" content="Pulls colors from a logo, builds a palette, checks contrast, pairs fonts, and exports a brand guideline.">
+<meta property="og:title" content="BrandForge: Brand identity web app | Matthew Lee">
+<meta property="og:description" content="Pulls colors from a logo, builds a palette, checks contrast, pairs fonts, and exports a brand guideline.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/brandforge.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/brandforge.html">
+<meta property="og:image" content="https://s1ckest.github.io/img/og/brandforge-palette.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="preload" href="../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="wordmark" href="../index.html">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+
+<header class="case-head"><div class="wrap">
+  <a class="back" href="../index.html#work">Back to all work</a>
+  <h1>BrandForge</h1>
+  <p class="lede">A browser-based workspace for building a small brand identity. Drop in a logo, get a palette, check that the colors are readable together, pick a type pairing, see it on real layouts, and export a brand guideline PDF.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Design and development (AI-assisted)</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Vite, jsPDF, Vitest</dd></div><div><dt>Code</dt><dd><a href="https://github.com/s1ckest/BrandForge">GitHub repository</a></dd></div></dl>
+  <figure class="shot"><img src="../img/brandforge-palette.webp" alt="BrandForge palette editor showing a five-color palette for a sample bakery brand" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>The palette editor with one of the three sample brands. Each palette has five roles: primary, secondary, accent, light, and dark.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose">
+    <h2>Why I made it</h2>
+    <p>Many small businesses don't have a brand guide. Colors get picked by eye, text ends up unreadable on some backgrounds, and every flyer looks slightly different. I wanted a tool that gets a business from a logo to a usable, consistent set of rules in one sitting, with no account and nothing uploaded.</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Color extraction.</strong> Finds the logo's real dominant color and an accent, ignoring white backgrounds and edge pixels.</li>
+      <li><strong>Palettes.</strong> Generates complementary, analogous, monochromatic, and triadic palettes, with colors you can lock before regenerating.</li>
+      <li><strong>Contrast.</strong> Checks every text and background pair against WCAG AA and AAA, and "Fix for AA" finds the smallest change to the text color that passes.</li>
+      <li><strong>Typography.</strong> Ranks 11 font pairings by the brand's description and the mood of its palette.</li>
+      <li><strong>Previews and export.</strong> Shows the brand on a business card, website header, social post, and packaging, then exports a guideline PDF, PNG, JSON, or CSS variables.</li>
+    </ul>
+  </div>
+  <figure class="shot"><img src="../img/brandforge-contrast.webp" alt="BrandForge contrast grid showing pass and fail results for every color pair" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>The contrast grid shows which pairs are safe for body text, which only work for large text, and which fail.</figcaption></figure>
+  <figure class="shot"><img src="../img/brandforge-mockups.webp" alt="BrandForge mockups showing a business card and website header in the brand&#x27;s colors" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Mockups update as the palette, fonts, name, and tagline change.</figcaption></figure>
+  <div class="prose">
+    <h2>How I worked</h2>
+    <p>I designed the workflow and interface and built it with AI coding tools, testing each feature against the three sample brands and fixing what didn't look right. The color math and contrast checks are covered by unit tests.</p>
+  </div>
+</div>
+<div class="wrap next"><p class="small">Next project</p><a href="sitelens.html">SiteLens</a></div>
+</main>
+<footer class="site-foot"><div class="wrap small">
+  Seung Jun (Matthew) Lee, Atlanta, Georgia. Built in HTML and CSS with Claude Code.
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialPulse: Social media analytics app | Matthew Lee</title>
+<meta name="description" content="Turns the CSV exports from Instagram, Facebook, and TikTok into dashboards and client-ready reports.">
+<meta property="og:title" content="SocialPulse: Social media analytics app | Matthew Lee">
+<meta property="og:description" content="Turns the CSV exports from Instagram, Facebook, and TikTok into dashboards and client-ready reports.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/socialpulse.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/socialpulse.html">
+<meta property="og:image" content="https://s1ckest.github.io/img/og/socialpulse-overview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="preload" href="../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="wordmark" href="../index.html">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+
+<header class="case-head"><div class="wrap">
+  <a class="back" href="../index.html#work">Back to all work</a>
+  <h1>SocialPulse</h1>
+  <p class="lede">A local web app that takes the CSV exports small businesses already get from Instagram, Facebook, and TikTok and turns them into a dashboard, period comparisons, campaign results, and reports you can send to a client.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Product design and development (AI-assisted)</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built with</dt><dd>TypeScript, React, Express, SQLite, Recharts, Playwright</dd></div><div><dt>Code</dt><dd><a href="https://github.com/s1ckest/SocialPulse">GitHub repository</a></dd></div></dl>
+  <figure class="shot"><img src="../img/socialpulse-overview.webp" alt="SocialPulse overview dashboard with KPI strip, trend chart, insights and top posts" width="1600" height="1111" loading="lazy" decoding="async"><figcaption>The overview: key numbers against the previous period, a trend chart, insights written from the data, and top posts. All numbers come from a synthetic example dataset.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose">
+    <h2>The problem</h2>
+    <p>Small businesses and creators usually have their social media numbers but not the analysis. Every platform names its columns differently, uses its own date format, leaves some metrics out, and only shows one account at a time. Turning that into a monthly report means a spreadsheet and a lot of manual formulas. The tools that automate it usually want account access and a subscription.</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Imports CSV exports from Meta Business Suite, TikTok Studio, or any spreadsheet, and matches the columns automatically when it recognizes the format.</li>
+      <li>Shows a validation preview before saving anything: unreadable dates, impossible numbers (like reach larger than impressions), and duplicate rows are flagged with the row number.</li>
+      <li>Has six sections: overview, audience, content performance, campaigns, a report builder, and data management.</li>
+      <li>Saves reports with their numbers frozen and downloads them as PDF or CSV.</li>
+    </ul>
+  </div>
+  <div class="pair">
+    <figure class="shot"><img src="../img/socialpulse-import.webp" alt="SocialPulse CSV import screen with column mapping" width="1600" height="1111" loading="lazy" decoding="async"><figcaption>Importing an export: columns are matched once and checked before anything is saved.</figcaption></figure>
+    <figure class="shot"><img src="../img/socialpulse-content.webp" alt="SocialPulse content performance view by format, weekday and time" width="1600" height="1111" loading="lazy" decoding="async"><figcaption>Content performance by format, weekday, and time of day.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <h2>Decisions that mattered</h2>
+    <p>I cared most about the numbers not misleading anyone, because a small business might change its whole posting plan based on one chart.</p>
+    <ul>
+      <li><strong>Missing is not zero.</strong> If a platform doesn't report saves, the app doesn't count them as zero and drag down the engagement rate.</li>
+      <li><strong>Weighted rates.</strong> Engagement rate is total engagements divided by total reach, so one post with tiny reach can't swing the average.</li>
+      <li><strong>No "best" from thin data.</strong> Any group with fewer than five posts is flagged and never named the best format, day, or time.</li>
+      <li><strong>Association, not cause.</strong> Comparisons carry a note that a pattern isn't proof, and the app says so when two periods don't cover the same accounts.</li>
+    </ul>
+    <h2>How I worked</h2>
+    <p>I built SocialPulse with AI coding tools. I wrote what it should do and how it should behave, reviewed the screens, tested imports with messy files, and pushed back on anything that looked wrong. The calculations are unit-tested so the dashboard, the PDF, and the CSV always agree.</p>
+  </div>
+  <figure class="shot"><img src="../img/socialpulse-dark.webp" alt="SocialPulse overview in dark mode" width="1600" height="1111" loading="lazy" decoding="async"><figcaption>Dark mode. The app also supports keyboard navigation and explains every metric in a tooltip.</figcaption></figure>
+</div>
+<div class="wrap next"><p class="small">Next project</p><a href="brandforge.html">BrandForge</a></div>
+</main>
+<footer class="site-foot"><div class="wrap small">
+  Seung Jun (Matthew) Lee, Atlanta, Georgia. Built in HTML and CSS with Claude Code.
+</div></footer>
+</body>
+</html>

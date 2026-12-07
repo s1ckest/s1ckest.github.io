@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLens: Website audit tool | Matthew Lee</title>
+<meta name="description" content="Audits any web page for speed, accessibility, SEO, mobile layout, and security, and explains each fix.">
+<meta property="og:title" content="SiteLens: Website audit tool | Matthew Lee">
+<meta property="og:description" content="Audits any web page for speed, accessibility, SEO, mobile layout, and security, and explains each fix.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/sitelens.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/sitelens.html">
+<meta property="og:image" content="https://s1ckest.github.io/img/og/sitelens-audit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="preload" href="../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="wordmark" href="../index.html">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+
+<header class="case-head"><div class="wrap">
+  <a class="back" href="../index.html#work">Back to all work</a>
+  <h1>SiteLens</h1>
+  <p class="lede">A website audit tool for designers, marketers, and small business owners. Enter a URL and it loads the page in a real browser, then reports on performance, accessibility, SEO, mobile layout, and security, with a plain explanation of each problem and how to fix it.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Design and development (AI-assisted)</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built with</dt><dd>TypeScript, React, Vite, Express, Playwright, axe-core</dd></div><div><dt>Code</dt><dd><a href="https://github.com/s1ckest/sitelens">GitHub repository</a></dd></div></dl>
+  <figure class="shot"><img src="../img/sitelens-audit.webp" alt="SiteLens audit result with a health score of 59 and scores for five categories" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>An audit of the test site that ships with SiteLens, which has problems added on purpose. Scores are broken down by category, followed by Core Web Vitals.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose">
+    <h2>Why I made it</h2>
+    <p>It's hard for a small business to tell whether its website is fast, works with screen readers, or looks right when shared on social media. Free audit tools exist, but their reports are written for developers. I wanted one that tells a small business owner what's wrong in words they understand.</p>
+
+    <h2>What it checks</h2>
+    <ul>
+      <li><strong>Performance:</strong> real-browser timings like Largest Contentful Paint, layout shift, and page weight, rated against Google's Core Web Vitals thresholds.</li>
+      <li><strong>Accessibility:</strong> automated WCAG 2.0, 2.1, and 2.2 checks with axe-core, with a clear note that automated checks don't certify compliance.</li>
+      <li><strong>SEO and sharing:</strong> titles, descriptions, headings, canonical links, and Open Graph and Twitter card tags.</li>
+      <li><strong>Mobile and security:</strong> phone-screen emulation, HTTPS, mixed content, broken links, and console errors.</li>
+    </ul>
+    <p>Audits are saved so you can compare two runs after making changes, and they export as PDF or JSON. It runs on your own computer, needs no account, and refuses to audit private network addresses by default.</p>
+
+    <h2>How I worked</h2>
+    <p>I defined what each check should report and how findings should be worded, built it with AI coding tools, and tested it against a sample site with known problems to make sure every check fires when it should.</p>
+  </div>
+</div>
+<div class="wrap next"><p class="small">Next project</p><a href="leo-jewelers.html">Leo Jewelers</a></div>
+</main>
+<footer class="site-foot"><div class="wrap small">
+  Seung Jun (Matthew) Lee, Atlanta, Georgia. Built in HTML and CSS with Claude Code.
+</div></footer>
+</body>
+</html>
