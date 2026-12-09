@@ -236,3 +236,32 @@ p { margin: 0 0 1em; }
   a { color: inherit; }
 }
 .lead-plate { margin-top: 48px; }
+
+/* Product design (Figma) cards */
+.p-dayline { --plate: #e7e6df; }
+.p-studionorth { --plate: #f8d5c7; }
+.p-fairway { --plate: #e3e8da; }
+.p-flow { --plate: #e1ead6; }
+.design-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 40px); }
+.design-card { position: relative; }
+.design-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center top; border-radius: 12px; background: var(--plate); transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
+.design-card:hover img { transform: translateY(-6px); }
+.design-card h3 { margin-top: 22px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; font-stretch: 82%; letter-spacing: -0.03em; line-height: 1; }
+.design-card h3 a { color: var(--ink); text-decoration: none; }
+.design-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.design-card:hover h3 a, .design-card h3 a:focus-visible { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.design-card .kind { margin: 10px 0 4px; font: 600 1rem/1.4 var(--sans); }
+.design-card .desc { margin: 0; font-size: 1.02rem; line-height: 1.55; color: var(--muted); max-width: 34em; }
+
+/* Case pages: cover image that carries its own background */
+.shot.lead.full .frame { padding: 0; }
+.shot.lead.full img { border-radius: 0; box-shadow: none; width: 100%; }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 40px); padding: clamp(24px, 5vw, 56px) clamp(16px, 6vw, 88px); background: var(--plate, var(--mist)); border-radius: 14px; }
+.phones img { border: 0; border-radius: clamp(10px, 2vw, 22px); background: #fff; box-shadow: 0 2px 4px rgb(20 33 61 / 0.06), 0 18px 40px -14px rgb(20 33 61 / 0.3); }
+@media (max-width: 640px) {
+  .design-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .design-card img { transition: none; }
+}
+.design-card.p-studionorth img { object-position: left center; }
