@@ -12,15 +12,15 @@
 <meta property="og:url" content="https://s1ckest.github.io/work/fairway.html">
 <meta property="og:image" content="https://s1ckest.github.io/img/fairway/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14213d">
-<link rel="preload" href="../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f1f2ef">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1f2ef' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='20.5' font-family='Arial' font-weight='700' font-size='12' fill='%23141414' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
 </head>
 <body class="p-fairway">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home"><span>Matthew Lee</span></a>
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
   <nav class="site-nav" aria-label="Main">
     <a href="../index.html#work" aria-current="page">Work</a>
     <a href="../index.html#about">About</a>
@@ -31,7 +31,7 @@
 <main id="main">
 
 <header class="case-head"><div class="wrap">
-  <a class="back" href="../index.html#design">Back to all work</a>
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Sheet 02 of 09</span></div>
   <h1>Fairway</h1>
   <p class="lede">A mobile app concept for finding a golf course, booking a tee time for a group of friends, and knowing the full price before you confirm.</p>
   <dl class="meta"><div><dt>Role</dt><dd>Product design, solo</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built in</dt><dd>Figma, with Claude as an AI design assistant</dd></div><div><dt>Figma file</dt><dd><a href="https://www.figma.com/design/JCBIPCF17M4fWfxv7Zx2zr/">Open in Figma</a></dd></div></dl>
@@ -48,14 +48,14 @@
       <li><strong>A design system</strong> in quiet cream and forest green, where labels carry price, availability, and status.</li>
     </ul>
   </div>
-  <figure class="shot phones-shot"><div class="phones"><img src="../img/fairway/tee-times.jpg" alt="Available tee times" width="506" height="1100" loading="lazy" decoding="async"><img src="../img/fairway/booking-review.jpg" alt="Booking review with group total" width="506" height="1100" loading="lazy" decoding="async"><img src="../img/fairway/price-changed.jpg" alt="Price changed screen asking for confirmation" width="506" height="1100" loading="lazy" decoding="async"></div><figcaption>Tee times, the booking review with the group total, and what happens when the price changes.</figcaption></figure>
+  <figure class="shot phones-shot"><div class="phones"><img src="../img/fairway/tee-times.jpg" alt="Available tee times" width="506" height="1100" loading="lazy" decoding="async"><span class="pinned" style="--x:4.5%;--y:53%"><img src="../img/fairway/booking-review.jpg" alt="Booking review with group total" width="506" height="1100" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">1</span></span><span class="pinned" style="--x:9%;--y:83.6%"><img src="../img/fairway/price-changed.jpg" alt="Price changed screen asking for confirmation" width="506" height="1100" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">2</span></span></div><figcaption>Tee times, the booking review with the group total, and what happens when the price changes.</figcaption></figure>
   <div class="prose">
     <h2>Decisions that mattered</h2>
-    <ul>
-      <li><strong>Show the real cost early.</strong> Per-person and group prices appear before checkout, together with party size and the cancellation policy.</li>
-      <li><strong>Ask before charging more.</strong> If the price or availability changes, the app asks for explicit approval of the new total and keeps a way back to tee times.</li>
-      <li><strong>Separate review from done.</strong> Cancelling has its own review step, so the cancelled state is never a surprise.</li>
-    </ul>
+    <ol class="key decisions">
+      <li><span class="ball" aria-hidden="true">1</span><span><strong>Show the real cost early.</strong> Per-person and group prices appear before checkout, together with party size and the cancellation policy.</span></li>
+      <li><span class="ball" aria-hidden="true">2</span><span><strong>Ask before charging more.</strong> If the price or availability changes, the app asks for explicit approval of the new total and keeps a way back to tee times.</span></li>
+      <li><span class="ball" aria-hidden="true">3</span><span><strong>Separate review from done.</strong> Cancelling has its own review step, so the cancelled state is never a surprise.</span></li>
+    </ol>
   </div>
   <figure class="shot"><img src="../img/fairway/design-system.jpg" alt="Fairway design system" width="1800" height="932" loading="lazy" decoding="async"><figcaption>The design system: color, type, and components.</figcaption></figure>
   <div class="prose">
@@ -65,7 +65,7 @@
     <p class="note">Fairway is a design concept with fictional courses and demo bookings. It takes no payments. The success measures in the brief, such as time to find a slot and whether people can state the total before confirming, are proposals that haven't been tested yet.</p>
   </div>
 </div>
-<div class="wrap"><div class="next p-flow"><a href="flow.html"><span><span class="small">Next project</span><strong>Flow</strong></span><span class="go" aria-hidden="true">View project</span></a></div></div>
+<div class="wrap"><div class="next p-flow"><a href="flow.html" aria-label="Next project: Flow"><span><strong>Flow</strong></span><span class="go" aria-hidden="true">View project</span></a></div></div>
 </main>
 <footer class="site-foot"><div class="wrap">
   <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>

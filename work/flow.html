@@ -12,15 +12,15 @@
 <meta property="og:url" content="https://s1ckest.github.io/work/flow.html">
 <meta property="og:image" content="https://s1ckest.github.io/img/flow/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14213d">
-<link rel="preload" href="../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f1f2ef">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1f2ef' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='20.5' font-family='Arial' font-weight='700' font-size='12' fill='%23141414' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
 </head>
 <body class="p-flow">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home"><span>Matthew Lee</span></a>
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
   <nav class="site-nav" aria-label="Main">
     <a href="../index.html#work" aria-current="page">Work</a>
     <a href="../index.html#about">About</a>
@@ -31,7 +31,7 @@
 <main id="main">
 
 <header class="case-head"><div class="wrap">
-  <a class="back" href="../index.html#design">Back to all work</a>
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Sheet 04 of 09</span></div>
   <h1>Flow</h1>
   <p class="lede">A personal finance app concept for students and young professionals: see where the month's money went, keep track of subscriptions, and set a budget or savings goal.</p>
   <dl class="meta"><div><dt>Role</dt><dd>Product definition, UX, mobile UI, design system, solo</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built in</dt><dd>Figma, with Claude as an AI design assistant</dd></div><div><dt>Figma file</dt><dd><a href="https://www.figma.com/design/qQnq6jFoLdtPz1fBDtNcBB/">Open in Figma</a></dd></div></dl>
@@ -48,14 +48,14 @@
       <li><strong>A design system</strong> with a forest-and-lime palette, an icon set, and matching light and dark modes.</li>
     </ul>
   </div>
-  <figure class="shot phones-shot"><div class="phones"><img src="../img/flow/home.jpg" alt="Flow home dashboard" width="506" height="1100" loading="lazy" decoding="async"><img src="../img/flow/analytics.jpg" alt="Flow spending analytics" width="506" height="1100" loading="lazy" decoding="async"><img src="../img/flow/budgets.jpg" alt="Flow monthly budgets" width="506" height="1100" loading="lazy" decoding="async"></div><figcaption>Home, spending analytics, and monthly budgets.</figcaption></figure>
+  <figure class="shot phones-shot"><div class="phones"><span class="pinned" style="--x:7%;--y:34.3%"><img src="../img/flow/home.jpg" alt="Flow home dashboard" width="506" height="1100" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">1</span></span><span class="pinned" style="--x:4%;--y:69.7%"><img src="../img/flow/analytics.jpg" alt="Flow spending analytics" width="506" height="1100" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">2</span></span><span class="pinned" style="--x:8%;--y:49.9%"><img src="../img/flow/budgets.jpg" alt="Flow monthly budgets" width="506" height="1100" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">3</span></span></div><figcaption>Home, spending analytics, and monthly budgets.</figcaption></figure>
   <div class="prose">
     <h2>Decisions that mattered</h2>
-    <ul>
-      <li><strong>Give the balance context.</strong> Income, expenses, and transfers are kept apart. Moving money to savings lowers the available balance, but it doesn't count as spending.</li>
-      <li><strong>Let people follow the total.</strong> Analytics goes from a monthly amount to a category to the transactions behind it, with the period and scope repeated so it's always clear what you're looking at.</li>
-      <li><strong>Numbers carry the meaning.</strong> Real amounts, data labels, and text warnings explain each chart, so color is never the only signal.</li>
-    </ul>
+    <ol class="key decisions">
+      <li><span class="ball" aria-hidden="true">1</span><span><strong>Give the balance context.</strong> Income, expenses, and transfers are kept apart. Moving money to savings lowers the available balance, but it doesn't count as spending.</span></li>
+      <li><span class="ball" aria-hidden="true">2</span><span><strong>Let people follow the total.</strong> Analytics goes from a monthly amount to a category to the transactions behind it, with the period and scope repeated so it's always clear what you're looking at.</span></li>
+      <li><span class="ball" aria-hidden="true">3</span><span><strong>Numbers carry the meaning.</strong> Real amounts, data labels, and text warnings explain each chart, so color is never the only signal.</span></li>
+    </ol>
   </div>
   <div class="pair">
     <figure class="shot"><img src="../img/flow/wireframes.jpg" alt="Flow wireframes" width="1320" height="1400" loading="lazy" decoding="async"><figcaption>Wireframes placed the balance, time range, and chart above the first details.</figcaption></figure>
@@ -68,7 +68,7 @@
     <p class="note">Flow is a design concept with a demo ledger. It doesn't connect to banks, move money, or give financial advice. The usability study is planned, and its hypotheses haven't been tested yet.</p>
   </div>
 </div>
-<div class="wrap"><div class="next p-leo"><a href="leo-jewelers.html"><span><span class="small">Next project</span><strong>Leo Jewelers</strong></span><span class="go" aria-hidden="true">View project</span></a></div></div>
+<div class="wrap"><div class="next p-leo"><a href="leo-jewelers.html" aria-label="Next project: Leo Jewelers"><span><strong>Leo Jewelers</strong></span><span class="go" aria-hidden="true">View project</span></a></div></div>
 </main>
 <footer class="site-foot"><div class="wrap">
   <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
