@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="220" viewBox="0 0 392 220">
+ <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#594d6e" stroke-width="1"/></pattern></defs>
+ <path d="M0 0h392v220H0z" fill="#33294c"/><path d="M0 0h392v220H0z" fill="url(#grid)"/>
+ <g stroke="#a090ae" stroke-width="1" fill="#4c3e63"><path d="M30 23h123v74H90v42H30z"/><path d="M210 108h68V40h45v121H205v-29h5Z"/></g>
+ <g fill="#e4dce5" font-family="monospace" font-size="10"><text x="41" y="43">TICKET HALL</text><text x="224" y="147">WORKSHOP</text><text x="164" y="34">COURTYARD</text></g>
+ <path d="M74 180h261q13 0 13-16v-60h-24" fill="none" stroke="#f5d56c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#f5d56c" stroke="#33294c" stroke-width="2"><path d="M62 168h24v24H62zM252 168h24v24h-24zM296 89h31v31h-31z"/></g>
+ <g fill="#252139" font-family="Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle"><text x="74" y="184">1</text><text x="264" y="184">2</text><text x="311.5" y="111" font-size="19">C</text></g>
+ <g fill="#f5d56c" font-family="Arial,sans-serif" font-weight="bold" font-size="12"><text x="26" y="207">Ticket kiosk</text><text x="218" y="207">Bike racks</text><text x="289" y="79">Door C</text></g>
+</svg>

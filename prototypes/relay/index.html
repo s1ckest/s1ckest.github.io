@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay — Driverless ride passenger interface</title>
+<style>
+:root{--bg:#191b23;--panel:#232531;--map:#242d35;--line:#454954;--type:#faf8ef;--muted:#c3c4cc;--amber:#f2c068;--dark:#25231f;--green:#b9d8b4;--em:#fff0d6;--page:#efeee8;--meta:ui-monospace,SFMono-Regular,monospace}*{box-sizing:border-box}body{margin:0;background:#101117;color:var(--type);font:18px/1.45 "Helvetica Neue",Arial,sans-serif}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #9bd2ff;outline-offset:4px}a{color:inherit}.mono{font:12px/1.4 var(--meta);letter-spacing:.1em;text-transform:uppercase}.screen{max-width:1440px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden}.bezel{padding:22px 25px 14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-bottom:1px solid var(--line)}.top .brand{font-weight:800;font-size:27px;letter-spacing:-1.25px}.top .brand span{color:var(--amber)}.top .rid{color:var(--muted)}.core{display:grid;grid-template-columns:1.15fr .85fr;min-height:427px}.story{padding:32px 32px 29px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.marker{display:flex;align-items:center;gap:9px;color:var(--amber)}.marker:before{content:"";width:10px;height:10px;border:2px solid currentColor;border-radius:50%}.marker.confirm{color:var(--green)}.marker.neutral{color:var(--muted)}h1,h2,h3,p{margin:0}.story h1{max-width:21ch;font-size:clamp(42px,5.6vw,97px);line-height:.99;letter-spacing:-.068em;font-weight:670;margin:14px 0 15px}.story p{max-width:39ch;color:var(--muted);font-size:clamp(17px,2vw,23px)}.story .eta{font-size:clamp(49px,7.7vw,117px);font-weight:660;letter-spacing:-.07em;color:var(--type)}.story .location{font-size:18px;color:var(--type);margin-top:14px}.side{background:var(--panel);border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:15px;min-width:0}.side .mono{color:var(--muted)}.side .route-map{width:100%;height:auto;display:block;border:1px solid #465459;background:var(--map);border-radius:10px}.side h2{font-size:24px;letter-spacing:-.6px}.reach{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;border-top:1px solid var(--line);min-height:101px;background:#1e2029}.reach .actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid #747883;border-radius:9px;min-height:64px;min-width:134px;padding:12px 17px;background:none;color:var(--type);font-weight:670;font-size:18px}.btn.primary{background:var(--amber);border-color:var(--amber);color:var(--dark)}.btn:hover{filter:brightness(1.16)}.btn:disabled{opacity:.56;cursor:default}.rig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1440px;margin:11px auto 2px;color:#b9bcc8}.rig button{font-size:13px;border:1px solid #4c515d;border-radius:6px;background:#20232c;color:var(--type);padding:6px 9px;min-height:32px}.rig a{font-size:13px;margin-left:auto}.rig .mono{padding-right:8px}.timeline{list-style:none;padding:0;margin:0;display:grid;gap:8px}.timeline li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding:12px 0 1px}.timeline li span:first-child{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:13px var(--meta);border:1px solid #777e90;color:var(--muted)}.timeline li[data-current=true] span:first-child{background:var(--amber);border-color:var(--amber);color:var(--dark)}.timeline li[data-done=true] span:first-child{background:var(--green);border-color:var(--green);color:var(--dark)}.timeline b{display:block;font-size:17px;line-height:1.25}.timeline small{display:block;color:var(--muted);font-size:13px;margin-top:3px}.guest{max-width:400px;background:var(--page);color:#20232b;margin:30px auto;padding:22px;border-radius:12px}.guest h1{font-size:38px;letter-spacing:-.8px;margin-top:11px}.guest .mono{color:#555d6b}.guest strong{letter-spacing:.065em;font-size:44px}.guest p{margin:12px 0}.guest .btn{background:#252838;color:#fff;border:0;width:100%;margin-top:9px}.guest .plate{border-block:1px solid #9c9da2;padding:8px 0;margin:18px 0}.side .exit{width:100%;height:auto;background:#292d36;border:1px solid #515460;border-radius:8px}.exit-text{color:var(--amber);font-weight:700}
+.dialog{color:var(--type);background:#262936;border:1px solid #8b8c95;border-radius:16px;width:min(560px,calc(100% - 32px));padding:28px}.dialog::backdrop{background:#100f18c4}.dialog h2{font-size:42px;line-height:1.02;letter-spacing:-.05em;margin:12px 0}.dialog p{color:var(--muted);margin:0 0 17px}.dialog .callBtns{display:flex;gap:11px;justify-content:flex-end;flex-wrap:wrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.case{max-width:1440px;margin:0 auto;background:var(--page);color:#20232b;padding:48px 58px 55px}.case .banner{border-bottom:1px solid #9c9fa8;display:flex;justify-content:space-between;padding-bottom:13px}.case .feature{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center;padding:36px 0}.case .feature h1{font-size:clamp(55px,7vw,98px);line-height:.93;letter-spacing:-.075em;margin:11px 0 20px}.case p,.case li{color:#494d57;margin:7px 0;max-width:68ch}.case .feature h2{font-size:24px}.case .mini{background:#222631;color:var(--type);border-radius:13px;padding:20px}.case .mini .mono,.case .mini small{color:#c3c4cc}.case .mini p{color:#dcdecf}.case .notes{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:16px 0;border-top:1px solid #a7a9af}.case h2{font-size:25px;letter-spacing:-.6px}.case .links{display:flex;gap:15px;margin-top:18px}.case a{color:#2a435a;font-weight:670}.export{width:1440px}.export .rig{display:none}.export .bezel{padding:0 56px 35px;background:var(--page)}.export .bezel .screen{border-radius:13px}.export title{display:none}.spec-head{background:var(--page);padding:24px 58px;color:#252835}.spec-head h2{font-size:30px}
+@media(max-width:800px){.bezel{padding:8px}.core,.case .feature,.case .notes{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.story{padding:24px;min-height:240px}.side .route-map{max-height:245px}.story h1{font-size:43px}.story .eta{font-size:66px}.reach{padding:12px;align-items:center;flex-wrap:wrap}.reach .actions{justify-content:flex-start}.btn{min-height:55px;font-size:16px}.top{padding:10px 15px}.top .rid{font-size:10px}.case{padding:22px}}
+</style></head>
+<body><div id="app"></div><div class="sr" aria-live="polite" id="relayStatus"></div><dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle"></dialog>
+<script>
+const query=new URLSearchParams(location.search);
+const app=document.querySelector('#app'),help=document.querySelector('#helpDialog');
+let stage=query.get('view')||'riding',callGeneration=0,callTries=0,stopGeneration=0,rideContext='riding';
+const S={
+board:['BOARDING','Welcome to Relay','Match your destination before starting the ride.','Alder Library · West entrance','neutral'],
+riding:['ON THE WAY','14 min','Estimated time to Alder Library','West entrance · 24 Alder Walk','confirm'],
+delay:['TRIP PAUSED','Waiting at a road closure','The vehicle is stopped while a different route is checked.','Arrival estimate on hold','pending'],
+reroute:['ON THE WAY','16 min','Updated time to Alder Library','Rerouted via Brook Street','confirm'],
+unknown:['UPDATE UNAVAILABLE','Waiting for an update','The display can’t confirm what caused this pause. Ride support is available.','Last confirmed destination · Alder Library','neutral'],
+ask:['EARLY STOP','Request a stop?','The vehicle will look for a stopping place if it accepts your request.','Your current destination is Alder Library.','pending'],
+sending:['REQUEST PENDING','Sending your request','Waiting for the vehicle to acknowledge the request.','','pending'],
+unconfirmed:['NO ACKNOWLEDGMENT','Request not confirmed','We can’t tell whether the vehicle received it. Check the existing request or contact ride support.','Request reference · SR-218','pending'],
+checking:['STATUS CHECK','Checking the existing request','No new request has been sent.','','pending'],
+rejected:['REQUEST REJECTED','Request wasn’t accepted','The vehicle reported that it did not accept this request. You can try again.','','neutral'],
+accepted:['REQUEST ACCEPTED','Finding a place to stop','The vehicle is still moving. We’ll update this display when it stops.','','confirm'],
+stopped:['VEHICLE STOPPED','Exit not available yet','The vehicle is stopped. We’re waiting for exit confirmation.','Stop location · Crescent Plaza','pending'],
+exit:['EXIT AVAILABLE','Right-side exit available','Your stop is at the curb on Garden Lane.','Crescent Plaza · Garden Lane','confirm'],
+complete:['RIDE COMPLETE','Ride ended early','You exited before the scheduled destination.','Crescent Plaza · Garden Lane','confirm'],
+arriveWait:['VEHICLE STOPPED','Confirming the exit','You’ve reached your destination. Door availability is still being confirmed.','Alder Library · West entrance','pending'],
+arrive:['EXIT AVAILABLE','Right-side exit available','The vehicle has confirmed availability at the west entrance.','Alder Library · 24 Alder Walk','confirm'],
+arriveDone:['RIDE COMPLETE','You’ve arrived','You exited at the scheduled destination.','Alder Library · West entrance','confirm']
+};
+function btn(s,act,c=''){return `<button class="btn ${c}" data-act="${act}" type="button">${s}</button>`}
+function event(s,act){return `<button data-act="${act}" type="button">${s}</button>`}
+function routeMap(v='basic'){
+ const d=v==='alternate'?'M 68 231 L 158 231 Q 173 231 173 215 L 173 104 Q 173 89 188 89 H 350 L 395 54':'M 68 231 H 224 Q 239 231 239 216 V 151 Q 239 135 255 135 H 355 Q 368 135 368 120 V 71 L395 54';
+ const sx=v==='board'?68:v==='alternate'?173:239,sy=v==='board'?231:v==='alternate'?116:191;
+ const route=v==='board'?'PICKUP':v==='alternate'?'ROUTE UPDATE':'ROUTE OVERVIEW';
+ return `<svg class="route-map" viewBox="0 0 456 276" width="456" height="276" role="img" aria-label="${route}: South Station to Alder Library, fictional schematic">
+ <rect width="456" height="276" fill="#28343d"/><path d="M0 36 H456 M0 91 H456 M0 135 H456 M0 192 H456 M0 231 H456 M67 0 V276 M116 0 L121 276 M173 0 V276 M239 0 V276 M304 0 V276 M368 0 V276 M425 0 V276" stroke="#47575a" stroke-width="1.5"/>
+ <path d="M3 18 H99 L95 68 H10Z M319 190 H453 V250 H355Z M3 101 H96 V168 H0Z" fill="#344950"/>
+ <path d="M0 253 C160 288 262 243 456 242 V276 H0Z" fill="#314b56"/>
+ <path d="${d}" stroke="#21262b" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#f2c068" stroke-width="4.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="${sx}" cy="${sy}" r="9" fill="#f2c068" stroke="#171c21" stroke-width="3"/><circle cx="395" cy="54" r="7" stroke="#171c21" stroke-width="3" fill="#faf8ef"/>
+ <g font-family="monospace" font-size="9" fill="#faf8ef" letter-spacing=".6"><text x="15" y="216">SOUTH STATION</text><text x="318" y="35">ALDER LIBRARY</text><text x="278" y="163">CRESCENT PLAZA</text><text x="17" y="28">ALDER DISTRICT / SCHEMATIC</text></g></svg>`;
+}
+function exitArt(){
+ return `<svg class="exit" width="456" height="228" viewBox="0 0 456 228" role="img" aria-label="Top-down cabin diagram. The right-side curb door is the confirmed exit."><rect width="456" height="228" fill="#292d36"/><path d="M347 17V211" stroke="#f2c068" stroke-width="4" stroke-dasharray="8 6"/><text x="356" y="111" fill="#f2c068" font-family="Arial,sans-serif" font-size="13">CURB</text><rect x="156" y="22" width="126" height="184" rx="31" fill="#394352" stroke="#a7afbf" stroke-width="3"/><rect x="177" y="53" width="83" height="45" rx="8" fill="#596578"/><rect x="177" y="131" width="83" height="45" rx="8" fill="#596578"/><path d="M282 127 v45 M274 149 h50 m-9-8 9 8-9 8" stroke="#f2c068" fill="none" stroke-width="4"/><text x="183" y="117" fill="#faf8ef" font-family="monospace" font-size="12">CABIN</text></svg>`;
+}
+function steps(active){
+ const d=[['Request sent','The vehicle has not yet responded'],['Request accepted','The vehicle is finding a stopping place'],['Vehicle stopped','Confirming exit availability'],['Exit available','Use the indicated side']];
+ if(active===0)d[0]=['Sending request','Waiting for acknowledgment'];
+ return `<ol class="timeline" aria-label="Early stop progress">${d.map(([a,b],i)=>`<li data-current="${i===active}" data-done="${i<active}"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><b>${a}</b><small>${i===active?b:i<active?'Confirmed':'Waiting'}</small></div></li>`).join('')}</ol>`;
+}
+function screen(k,includeRig=true){
+ const [label,title,body,loc,tone]=S[k];
+ const progress={sending:0,accepted:1,stopped:2,exit:3}[k];
+ let variation=k==='reroute'?'alternate':k==='board'?'board':'basic';
+ let side=k==='exit'||k==='arrive'?'<div class="mono">CONFIRMED EXIT SIDE</div>'+exitArt()+'<div class="exit-text">Right door · Curb side</div>':progress!=null?'<div class="mono">REQUEST SR-218</div>'+steps(progress):['unknown','unconfirmed','checking','rejected'].includes(k)?`<div class="mono">LAST CONFIRMED DESTINATION</div><h2>Alder Library</h2><p>24 Alder Walk · West entrance</p>`:'<div class="mono">SOUTH STATION → ALDER LIBRARY</div>'+routeMap(variation);
+ const passenger={
+ board:btn('Start ride','riding','primary'),riding:btn('Request a stop','ask'),reroute:btn('Request a stop','ask'),delay:btn('Request a stop','ask'),unknown:btn('Request a stop','ask'),
+ ask:btn('Keep riding','keep')+btn('Send stop request','send','primary'),unconfirmed:btn('Check request status','check','primary'),rejected:btn('Try again','send','primary'),complete:btn('Trip summary','phoneEarly','primary'),arriveDone:btn('Trip summary','phoneDone','primary')
+ };
+ const rig={
+ board:[['View mobile pickup','phone']],riding:[['Road closure','delay'],['Status unavailable','unknown'],['Arrive at destination','arriveWait']],delay:[['Reroute confirmed','reroute'],['Status unavailable','unknown']],
+ reroute:[['Arrive at destination','arriveWait']],unknown:[['Verified route update','reroute']],ask:[['No acknowledgment scenario','unconfirmed']],
+ sending:[['Simulate missing acknowledgment','unconfirmed']],unconfirmed:[['Request accepted','accepted'],['Request rejected','rejected']],
+ accepted:[['Vehicle stopped','stopped']],stopped:[['Confirm right-side exit','exit']],exit:[['Passenger exited','complete']],
+ arriveWait:[['Confirm right-side exit','arrive']],arrive:[['Passenger exited','arriveDone']],
+ complete:[['Restart boarding','board']],arriveDone:[['Restart boarding','board']]
+ };
+ return `<div class="bezel"><section class="screen" aria-label="Relay passenger LCD"><header class="top"><div class="brand">relay<span>.</span></div><div class="rid mono">Vehicle R-24 / Ride RL-481</div></header><div class="core"><main class="story"><div class="marker mono ${tone}">${label}</div><h1 class="${['riding','reroute'].includes(k)?'eta':''}">${title}</h1><p>${body}</p>${loc?`<p class="location">${loc}</p>`:''}</main><aside class="side" aria-label="Trip details">${side}</aside></div><footer class="reach">${btn('Ride support','support')}<div class="actions">${passenger[k]||''}</div></footer></section>${includeRig?`<nav class="rig" aria-label="Prototype events outside the cabin screen"><span class="mono">Prototype events</span>${(rig[k]||[]).map(([s,a])=>event(s,a)).join('')}<a href="?view=case">Read case notes</a></nav>`:''}</div>`;
+}
+function phone(k){
+ const pickup=k==='phone',early=k==='phoneEarly';
+ return `<main class="guest"><p class="mono">RELAY / RIDE RL-481</p><h1>${pickup?'Meet your ride':early?'Ride ended early':'Ride complete'}</h1><p>${pickup?'South Station · Bay 3':early?'Crescent Plaza · Garden Lane':'Alder Library · West entrance'}</p><div class="plate"><p class="mono">VEHICLE IDENTIFIER</p><strong>R-24</strong><p>${pickup?'Match the vehicle ID before boarding.':'This is a simulated trip record.'}</p></div>${btn(pickup?'Open cabin demo':'Back to cabin',pickup?'board':early?'complete':'arriveDone','primary')}</main>`;
+}
+const caseBoard=()=>`<div class="case"><div class="banner"><strong>Relay</strong><span class="mono">Level 4 concept / Passenger touchscreen</span></div><div class="feature"><section><p class="mono">Passenger cabin / Design revision 02</p><h1>When can I get out?</h1><p>Relay gives passengers a clear account of what the vehicle has confirmed. The interface shows what to do next when a ride stops, whether at the destination or before it.</p><div class="links"><a href="?view=board">Start the cabin demo</a><a href="?view=accepted">Open an accepted stop</a></div></section><section class="mini"><div class="mono">Event sequence · Early stop</div><h2>Finding a place to stop</h2><p>The passenger asked to stop. The vehicle acknowledged the request. The exit remains unavailable until it is confirmed.</p>${steps(1)}</section></div><div class="notes"><section><h2>Why the interface changed</h2><p>The previous design kept a large route map and repeated the same layout through distinct events. In this version the map gives context during an ordinary ride. A stop replaces it with a short event timeline. At exit, the layout shows the confirmed door side.</p><p>The intended audience is first-time robotaxi passengers, including people who need more time or assistance. Whether the new hierarchy improves interpretation remains a research question.</p></section><section><h2>What the references establish</h2><ul><li><a href="https://design.google/library/trusting-driverless-cars">Google Design’s Waymo case study</a> describes a status layer for rider updates. Relay gives the reported vehicle state priority over navigation detail.</li><li><a href="https://support.google.com/waymo/answer/11020106?hl=en">Waymo rider help</a> documents pull-over requests and support from the cabin screen.</li><li><a href="https://zoox.com/safety">Zoox</a> documents in-cabin support and a separate hardware call button. The product needs an independent assist path if the touchscreen fails.</li><li><a href="https://www.nhtsa.gov/vehicle-safety/automated-vehicle-safety">NHTSA</a> describes Level 4 occupants as passengers within the operating conditions.</li></ul></section></div><div class="notes"><section><h2>What to test</h2><p>In a stationary cabin mock-up, ask riders to distinguish acknowledgment, vehicle stopped and exit available. Introduce missing delivery confirmation and a failed support call. Measure wrong interpretations, time to find help, and reach from intended seats.</p></section><section><h2>Implementation boundary</h2><p>Passenger-facing state depends on trusted, separately identified vehicle events. Retry checks the existing request ID. The prototype simulates door confirmation, trip progress and support. It does not control a vehicle, open a door, or connect to operators.</p></section></div></div>`;
+function render(focus=''){
+ if(query.has('capture')){
+  document.body.classList.add('export');app.innerHTML=caseBoard()+`<div class="spec-head"><div class="mono">15.6″ LCD concept / Editable screens</div><h2>In motion → Request accepted → Ready to exit</h2></div>`+screen('riding',false)+screen('accepted',false)+screen('exit',false);return;}
+ if(stage==='case')app.innerHTML=caseBoard();else if(stage.startsWith('phone'))app.innerHTML=phone(stage);else app.innerHTML=screen(S[stage]?stage:'riding');
+ if(focus){const el=app.querySelector(focus)||app.querySelector('h1');if(el){if(el.tagName==='H1')el.tabIndex=-1;el.focus({preventScroll:true});}}
+ document.querySelector('#relayStatus').textContent=S[stage]?S[stage][1]:'';
+}
+function go(s){stage=s;render('h1')}
+function stopSend(){
+ const request=++stopGeneration;
+ go('sending');
+ setTimeout(()=>{if(stage==='sending'&&stopGeneration===request)go('accepted')},1050);
+}
+function call(state){
+ const content={
+ idle:['Ride support','Talk to a support agent about this trip. The sample request includes your ride and vehicle IDs.',btn('Close','close')+btn('Call support','call','primary')],
+ waiting:['Connecting to support','Waiting to connect the simulated call.',btn('Cancel call','close')],
+ failed:['Couldn’t connect','Try again. An independent assist channel would be required if the touchscreen or its network is unavailable.',btn('Close','close')+btn('Retry support call','call','primary')],
+ connected:['Support connected','This prototype simulates the connection. The live trip status continues behind this panel.',btn('End call and return','close','primary')]
+ };
+ const [title,s,acts]=content[state];
+ help.innerHTML=`<div class="mono">RELAY RIDE SUPPORT · RL-481</div><h2 id="helpTitle">${title}</h2><p>${s}</p><div class="callBtns">${acts}</div>`;
+ if(!help.open)help.showModal();
+ const h=help.querySelector('h2');h.tabIndex=-1;h.focus();
+}
+app.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+ if(k==='support'){callTries=0;call('idle');return}
+ if(k==='ask'){rideContext=stage;go('ask');return}
+ if(k==='keep'){go(rideContext);return}
+ if(k==='send'){stopSend();return}
+ if(k==='unconfirmed'){stopGeneration++;go(k);return}
+ if(k==='check'){go('checking');setTimeout(()=>{if(stage==='checking')go('unconfirmed')},900);return}
+ if(S[k]||k.startsWith('phone'))go(k);
+});
+help.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');if(!a)return;
+ if(a.dataset.act==='close'){help.close();return}
+ const v=++callGeneration;
+ callTries++;
+ call('waiting');
+ setTimeout(()=>{if(help.open&&callGeneration===v)call(callTries===1?'failed':'connected')},900);
+});
+help.addEventListener('close',()=>{callGeneration++;app.querySelector('[data-act="support"]')?.focus()});
+render();
+</script>
+</body></html>

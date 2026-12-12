@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milepost — Navigation that recedes</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="map.js"></script>
+<script defer src="milepost.js"></script>
+
+</head>
+<body>
+<main id="milepost">
+  <header class="masthead">
+    <a class="brand" href="#milepost" aria-label="Milepost">
+      <svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M2 24 10 2h4L6 24Zm12 0 8-22h4l-8 22Z" fill="currentColor"/></svg>
+      Milepost
+    </a>
+    <span class="mast-meta">AUTOMOTIVE HMI · 2026</span>
+    <a class="mast-link" href="#bench">Open the simulator <span aria-hidden="true">↘</span></a>
+  </header>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Navigation<br>that <em>recedes.</em></h1>
+      <div class="hero-aside">
+        <span class="rule" aria-hidden="true"></span>
+        <p>Plan in Park. Follow a single cue in Drive. When the position is uncertain, the interface says so.</p>
+        <span class="mono">CONCEPT STUDY / CENTER DISPLAY</span>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="figure-header"><span><i></i> ACTIVE GUIDANCE</span><span>GOLDEN GATE, CA</span></div>
+      <div class="bezel" id="bench"><div class="display" id="live" data-size="17" aria-label="Milepost center display simulator"></div></div>
+      <figcaption class="bench-controls" aria-label="Simulation controls">
+        <div class="bench-label"><strong>Drive simulator</strong><span>Inputs outside the vehicle display</span></div>
+        <div class="bench-group"><span>Gear</span><div class="seg" aria-label="Transmission"><button type="button" data-gear="park">Park</button><button type="button" data-gear="drive">Drive</button></div></div>
+        <div class="bench-group"><span>Lighting</span><div class="seg" aria-label="Lighting conditions"><button type="button" data-light="day">Day</button><button type="button" data-light="night">Night</button></div></div>
+        <div class="bench-group"><span>GPS</span><div class="seg" aria-label="GPS signal"><button type="button" data-signal="good">Normal</button><button type="button" data-signal="lost">Signal loss</button></div></div>
+        <div class="bench-group"><span>Display</span><div class="seg" aria-label="Display diagonal"><button type="button" data-size="12">12.3″</button><button type="button" data-size="17">17.3″</button><button type="button" data-size="24">24″</button></div></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="story">
+    <p class="section-tag">INTERACTION MODEL</p>
+    <div class="story-intro">
+      <h2>Three states.<br>One driver-side rail.</h2>
+      <p>The display holds its structure as attention changes. It makes room to compare routes in Park, then gives the next maneuver the same position in daylight, at night, and when GPS drops.</p>
+    </div>
+    <div class="study-grid">
+      <article class="study">
+        <div class="study-bezel"><div class="display static" id="park-study" aria-label="Park route comparison"></div></div>
+        <div class="study-copy"><span>01 / PARK</span><h3>Choose a route.</h3><p>Time and distance lead each option. The selected path draws solid blue on the map before guidance begins.</p></div>
+      </article>
+      <article class="study">
+        <div class="study-bezel"><div class="display static" id="loss-study" aria-label="Night driving with GPS signal unavailable"></div></div>
+        <div class="study-copy"><span>02 / NIGHT · GPS LOST</span><h3>Show the uncertainty.</h3><p>Suppress the turn prompt and arrival estimate. Keep the last known point and the planned route distinguishable.</p></div>
+      </article>
+    </div>
+    <div class="sequence" aria-label="GPS recovery sequence">
+      <div><span class="mono">VALID FIX</span><strong>Guide</strong><p>Maneuver, distance, and arrival available.</p></div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div><span class="mono">FIX LOST</span><strong>Hold</strong><p>Last known point only. Spoken cues pause.</p></div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div><span class="mono">FIX RETURNS</span><strong>Verify</strong><p>Resume once the position matches the route.</p></div>
+    </div>
+  </section>
+
+  <section class="spec">
+    <p class="section-tag">DISPLAY STUDY</p>
+    <div class="story-intro">
+      <h2>Keep the reach short.</h2>
+      <p>The next maneuver and the voice control stay on the driver’s side. Added width goes to the map. Each interactive target uses a 16&nbsp;mm design floor at the assumed panel geometry.</p>
+    </div>
+    <div class="panel-grid">
+      <article><div class="panel-diagram"><div style="width:49%;aspect-ratio:1280/720"><i></i><b></b></div></div><div class="panel-note"><strong>12.3″</strong><span>1280 × 720<br>76 px target</span></div></article>
+      <article><div class="panel-diagram"><div style="width:69%;aspect-ratio:1920/1080"><i></i><b></b></div></div><div class="panel-note"><strong>17.3″</strong><span>1920 × 1080<br>81 px target</span></div></article>
+      <article><div class="panel-diagram"><div style="width:99%;aspect-ratio:2560/1080"><i></i><b></b></div></div><div class="panel-note"><strong>24″</strong><span>2560 × 1080<br>73 px target</span></div></article>
+    </div>
+    <p class="spec-note">Illustrative left-hand-drive center displays. Target pixels rounded up from 16 mm × diagonal pixels ÷ diagonal millimeters. Viewing distance, installation angle, reach and luminance require verification on hardware.</p>
+  </section>
+
+  <footer class="research">
+    <div>
+      <p class="section-tag">DESIGN EVIDENCE</p>
+      <h2>Reference notes</h2>
+      <ul>
+        <li><a href="https://developers.google.com/cars/design/create-apps/apps-for-drivers/templates/navigation-template">Google Design for Driving <span>↗</span></a><p>Separate maneuver and trip estimate from map detail.</p></li>
+        <li><a href="https://www.press.bmwgroup.com/global/photo/detail/P90583554/Navigation-instructions-in-the-Central-Display-in-the-BMW-Panoramic-Vision-and-the-optional-3D-Head">BMW Panoramic iDrive <span>↗</span></a><p>Place immediate guidance in the driver’s field of view.</p></li>
+        <li><a href="https://www.nhtsa.gov/laws-regulations/guidance-documents">NHTSA visual-manual guidance <span>↗</span></a><p>Use simulator and occlusion protocols for validation.</p></li>
+        <li><a href="https://www.nps.gov/goga/planyourvisit/maps.htm">National Park Service cartography <span>↗</span></a><p>Geographic reference for the illustrative Fort Baker route.</p></li>
+      </ul>
+    </div>
+    <div class="validation"><p class="section-tag">VALIDATION STATUS</p><h2>Desktop prototype</h2><p>Gear state, GPS confidence and the journey are simulated. The map is illustrative. Physical reach, night luminance, real GPS recovery, and glance behavior require in-vehicle or simulator testing.</p></div>
+  </footer>
+</main>
+</body>
+</html>

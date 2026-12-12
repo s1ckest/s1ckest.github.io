@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presscheck: Packaging proof review | Matthew Lee</title>
+<meta name="description" content="A proof review workspace for small print studios and their clients, designed so an approval always names the exact file it covers.">
+<meta property="og:title" content="Presscheck: Packaging proof review | Matthew Lee">
+<meta property="og:description" content="A proof review workspace for small print studios and their clients, designed so an approval always names the exact file it covers.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/presscheck.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/presscheck.html">
+<meta property="og:image" content="https://s1ckest.github.io/img/presscheck/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 5 of 9</span></div>
+  <h1>Presscheck</h1>
+  <p class="lede">A proof review workspace for small print studios and the clients who sign off on their packaging. It is built around one question: which revision is ready to print?</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Product design, B2B concept</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built in</dt><dd>Figma</dd></div><div><dt>Figma file</dt><dd><a href="https://www.figma.com/design/UgZpMBKkqnwsqBQjOca6eY/">Open in Figma</a></dd></div><div><dt>Prototype</dt><dd><a href="../prototypes/presscheck/index.html">Try it live</a></dd></div></dl>
+  <figure class="shot lead full"><div class="frame"><img src="../img/presscheck/cover.jpg" alt="Presscheck cover comparing two revisions of a Black Currant soda label, v03 and v04" width="1440" height="860" decoding="async"></div><figcaption>Two revisions of the same label. The print job and brand are fictional.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose">
+    <h2>The problem</h2>
+    <p>A studio sends an updated PDF. The client replies "approved." The production team still needs to know which file that approval covered. When feedback and files travel separately, a short yes is hard to tie to one exact revision.</p>
+    <p>The main user is the client who approves the proof. A studio coordinator uploads revisions, and a production operator checks the recorded decision before release. The goal is a record that shows the approved file, who approved it, and when.</p>
+    <h2>What I designed</h2>
+    <ul>
+      <li><strong>A five-step review flow:</strong> open the job from a queue, compare the old and new proof, inspect each change, decide, and see the record.</li>
+      <li><strong>A side-by-side comparison</strong> with the previous proof on the left, the current one on the right, and a numbered list of what changed.</li>
+      <li><strong>An approval screen that names the file</strong>, and pauses if a newer file arrives mid-review.</li>
+      <li><strong>The states people actually hit:</strong> changes requested, a load error, an empty queue, and a proof replaced by a newer version.</li>
+      <li><strong>A clickable prototype and a small design system</strong> of buttons and status labels. <a href="../prototypes/presscheck/index.html">Try the prototype</a>.</li>
+    </ul>
+  </div>
+  <div class="pair">
+    <figure class="shot"><span class="pinned r" style="--x:63.4%;--y:71%"><img src="../img/presscheck/compare.jpg" alt="Presscheck comparison screen with v03 and v04 side by side and a numbered change list" width="648" height="405" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">1</span></span><figcaption>Each numbered pin on the proof matches an entry in the change list.</figcaption></figure>
+    <figure class="shot"><span class="pinned" style="--x:23%;--y:43%"><img src="../img/presscheck/approve.jpg" alt="Presscheck approval screen asking to approve revision v04 and showing the exact filename" width="648" height="355" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">2</span></span><figcaption>The approval repeats the revision and the exact filename.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <h2>Decisions that mattered</h2>
+    <ol class="key decisions">
+      <li><span class="ball" aria-hidden="true">1</span><span><strong>Changes carry words and numbers.</strong> Every pin has a matching list entry, like "330 mL to 250 mL," so nobody has to read meaning from color alone or squint at small PDF text.</span></li>
+      <li><span class="ball" aria-hidden="true">2</span><span><strong>Make the yes specific.</strong> Approving shows the revision number and the full filename, so the record can't drift from the file.</span></li>
+      <li><span class="ball" aria-hidden="true">3</span><span><strong>Plan for the newer file.</strong> If a replacement arrives during review, the approval stops and points the reviewer to the latest proof, with its own comparison and record.</span></li>
+    </ol>
+  </div>
+  <figure class="shot"><span class="pinned" style="--x:12%;--y:91.5%"><img src="../img/presscheck/flow.jpg" alt="Presscheck flow from queue to compare, inspect, decide and record, with wireframes" width="1360" height="470" loading="lazy" decoding="async"><span class="ball pin" aria-hidden="true">3</span></span><figcaption>The route from queue to record, with the branches for a replaced file, a load error, and requested changes.</figcaption></figure>
+  <figure class="shot"><img src="../img/presscheck/research.jpg" alt="Comparison of Filestage, Ziflow and Adobe Acrobat Pro features, with three design hypotheses" width="1440" height="860" loading="lazy" decoding="async"><figcaption>Proofing tools like Filestage, Ziflow, and Acrobat already compare versions. The open question is whether the decision itself is clear.</figcaption></figure>
+  <div class="prose">
+    <h2>How I'd test it</h2>
+    <p>Five or six client approvers and studio coordinators who already proof PDFs, in moderated desktop sessions. Each person finds the change from 330 mL to 250 mL, approves the exact file or asks for a fix, then recovers when a newer revision shows up. If people name the wrong file after approving, the file identity needs a stronger hierarchy. If they miss the replacement notice, it moves into the decision area.</p>
+    <h2>Where it stands</h2>
+    <p class="note">Presscheck is a design concept. Approval records are sample states, and PDF comparison, preflight checks, notifications, roles, and storage aren't built. On mobile it's a reading view; decisions happen on desktop. The usability test above hasn't been run yet.</p>
+  </div>
+</div>
+<div class="wrap"><div class="next"><a href="leo-jewelers.html" aria-label="Next project: Leo Jewelers"><span><strong>Leo Jewelers</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>

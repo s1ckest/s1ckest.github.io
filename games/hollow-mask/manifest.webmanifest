@@ -1,0 +1,12 @@
+{
+  "name": "Hollow Mask",
+  "short_name": "Hollow Mask",
+  "id": "com.fracturedminds.hollowmask",
+  "description": "A top-down action game about the price of power. Three masks, three stages, and a face that does not survive them.",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}

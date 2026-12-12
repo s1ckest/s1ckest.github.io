@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#222b28">
+<title>Benchwork — Bicycle service desk</title>
+<style>
+:root{color-scheme:light;--ink:#222b28;--hint:#58605a;--muted:#d4d0c5;--rule:#d9d7cf;--paper:#f9f8f3;--white:#fff;--fog:#eeece4;--orange:#a63b26;--rust:#ad402a;--blush:#faeae2;--green:#e7efe3;--mono:"SFMono-Regular",Consolas,monospace;--serif:Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.55 system-ui,sans-serif;background:var(--fog)}
+button,a,input{font:inherit}
+a{color:inherit}
+button{cursor:pointer;border:1px solid transparent;font-weight:650}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #34679a;outline-offset:4px}
+button:disabled{cursor:not-allowed;opacity:.55}
+h1,h2,h3,p,blockquote,dl,dd{margin:0}
+h1,h2,h3{line-height:1.09}
+small,.secondary{color:var(--hint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.mono,.kicker,.status,th,.number{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kicker,.status,th{text-transform:uppercase;font-weight:650;letter-spacing:.075em;font-size:10px}
+.kicker{color:var(--hint)}
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.06em}
+.top{background:var(--ink);color:var(--paper);height:66px;padding:0 clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.wordmark{font-weight:800;font-size:18px;letter-spacing:-.065em;white-space:nowrap}
+.wordmark span{display:inline-block;width:16px;height:12px;margin-right:9px;background:#e27d60;clip-path:polygon(30% 0,100% 0,70% 100%,0 100%);vertical-align:baseline}
+.top .kicker{color:#c5c8bc}
+.hstack{display:flex;align-items:center;gap:14px}
+.top .kicker,.hstack{min-width:0}
+.wrap{max-width:1470px;margin:auto;padding:32px clamp(18px,4vw,58px) 52px}
+.back{background:transparent;padding:0;color:var(--ink);min-height:32px;font-size:13px}
+.context{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px;gap:15px}
+.status{padding:5px 8px;background:var(--blush);color:#7a2b1a;white-space:nowrap}
+.status.good{background:var(--green);color:#33543a}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,322px);gap:36px;align-items:start}
+.title{font-size:clamp(38px,5vw,72px);margin:5px 0 7px}
+.intro{border-top:1px solid var(--ink);padding:20px 0 25px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.intro .subtitle{font-size:14px;color:var(--hint)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin-bottom:19px;overflow-x:auto}
+.tabs button{position:relative;border:0;padding:15px 1px 13px;background:none;color:var(--hint);white-space:nowrap}
+.tabs button[aria-current=step]{color:var(--ink);box-shadow:inset 0 -3px var(--rust)}
+.tabs span{font:10px var(--mono);padding-right:7px;color:var(--hint)}
+.progress{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:24px 0}
+.progress div{padding:12px 13px;border-right:1px solid var(--rule)}
+.progress div:last-child{border:0}
+.progress strong{display:block}
+.block{padding:24px;background:var(--paper);border:1px solid var(--rule)}
+.block + .block{margin-top:15px}
+.blockhead{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:18px}
+.blockhead h2{font-size:19px;letter-spacing:-.045em}
+.summary figcaption,.ticket small{font-size:12px}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{color:var(--hint);font-size:10px;padding:0 8px 10px 0;text-align:left}
+td{padding:12px 8px 12px 0;border-top:1px solid var(--rule);vertical-align:top}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+.finding{font-weight:650;line-height:1.3;display:block}
+.finding+small{display:block;margin-top:4px}
+.condition{color:#8f3322;font-size:11px;font-weight:700;white-space:nowrap}
+.condition.ok{color:#355540}
+.condition.neutral{color:var(--hint)}
+.quote-table td:last-child,.quote-table th:last-child{padding-left:12px}
+.receipt{max-width:310px;margin:16px 0 0 auto}
+.pair{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.pair.total{border-top:1px solid var(--ink);margin-top:6px;padding-top:9px;font-weight:750;font-size:16px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:19px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 17px;color:var(--ink);background:var(--paper);border:1px solid var(--ink);white-space:nowrap}
+.btn.primary{background:var(--rust);border-color:var(--rust);color:white}
+.btn.primary:hover{background:#8c301e}
+.btn:hover{background:#e8e4d8}
+.btn.link{background:transparent;border:0;text-decoration:underline;padding-inline:0;white-space:normal}
+.btn.wide{display:block;width:100%;margin-top:10px}
+.stack>*+*{margin-top:13px}
+.ticket{background:#f4e1c8;border:1px solid #dacaad;padding:19px 19px 16px;position:relative}
+.ticket .hole{width:11px;height:11px;border:1px solid #d0b892;background:var(--fog);border-radius:50%}
+.ticket-top{display:flex;align-items:center;justify-content:space-between}
+.ticket-id{font-size:42px;letter-spacing:-.09em;line-height:1;margin:18px 0 12px;font-weight:650}
+.ticket .pair{border-top:1px dashed #c4a985;padding-top:10px;align-items:baseline}
+.ticket .pair b{text-align:right}
+.details{padding:17px;border:1px solid var(--rule)}
+.details h2{font-size:15px;margin-bottom:13px}
+.details dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:7px}
+.details dd{overflow-wrap:anywhere}
+.details dt{color:var(--hint)}
+.ledger{display:grid;grid-template-columns:68px 1fr;gap:8px 9px;margin:0}
+.ledger dt{color:var(--hint);font:11px/1.7 var(--mono)}
+.ledger dd{font-size:13px}
+.note{padding:13px 15px;background:var(--green);font-size:13px}
+.note.alert{background:var(--blush)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.fields label{display:grid;gap:6px;font-weight:650}
+.fields input{width:100%;border:1px solid #9a9a8c;background:var(--white);min-height:44px;padding:9px 11px;color:var(--ink)}
+.form-error{color:#8e2f1c}
+.rider-bg{min-height:calc(100dvh - 66px);background:#e4e3d9;padding:22px 14px 42px}
+.rider{max-width:444px;margin:auto;background:var(--paper);border:1px solid #cfccc1}
+.rider-head{padding:19px 21px 17px;border-bottom:1px solid var(--ink);background:var(--ink);color:var(--paper)}
+.rider-head .kicker{color:#d4d2c7}
+.rider-head .wordmark{font-size:16px}
+.rider-head .hstack{justify-content:space-between}
+.rider-body{padding:22px 21px 15px}
+.rider-body h1{font-size:44px;margin:4px 0 10px}
+.rider-body .lead{color:var(--hint);line-height:1.45;font-size:14px}
+.repair-list{margin-top:18px;border-top:1px solid var(--ink)}
+.repair-list .line{padding:9px 0;border-bottom:1px solid var(--rule);display:flex;gap:16px;justify-content:space-between;align-items:baseline}
+.repair-list .line p{font-weight:650}
+.repair-list .line small{display:block}
+.option{margin:14px 0 9px;border:1px solid var(--rule);background:#f1efe6;padding:11px;display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:start;cursor:pointer}
+.option.selected{background:var(--green);border-color:#abbba4}
+.option input{appearance:auto;accent-color:#355540;width:17px;height:17px;margin:3px 0 0}
+.option b,.option small{display:block}
+.rider-foot{padding:13px 21px 19px;background:#eeece4;border-top:1px solid var(--rule)}
+.rider-foot .wrap-buttons{margin-top:11px}
+.rider-foot .btn{width:100%}
+.rider-foot .btn.link{margin-top:1px}
+.return-link{display:flex;justify-content:center;margin:12px auto 0;font-size:13px}
+.totals{margin-top:11px}
+.totals .pair{padding-block:3px;font-size:13px}
+.totals .pair.total{margin-top:6px;padding-top:7px;font-size:17px}
+.paid{background:#e7eee2;padding:15px;margin-top:17px}
+.case{max-width:1480px;margin:auto;padding:43px clamp(18px,5vw,70px) 70px}
+.case-intro{display:grid;grid-template-columns:minmax(300px,1.2fr) minmax(250px,.8fr);align-items:end;gap:32px;margin-bottom:31px;border-top:1px solid var(--ink);padding-top:18px}
+.case h1{font-size:clamp(52px,9vw,125px);margin:6px 0 0;line-height:.95}
+.case-intro p{max-width:460px;font-size:17px;line-height:1.48;margin-bottom:16px}
+.case-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,29%);gap:18px;background:#dbd8ca;padding:28px;align-items:start}
+.case-stage .mini-desktop{border:1px solid #b8b3a3;background:var(--fog)}
+.mini-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 17px;background:var(--ink);color:var(--paper)}
+.mini-bar .kicker{color:#d4d2c7}
+.mini-body{padding:17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,25%);gap:15px}
+.mini-body h2{font-size:clamp(23px,3.2vw,48px);margin:8px 0 16px}
+.mini-body .mini-lines{background:var(--paper);padding:11px;border:1px solid var(--rule)}
+.mini-body table{font-size:12px}
+.mini-body td{padding-top:8px;padding-bottom:8px}
+.mini-body .ticket{padding:11px}
+.mini-body .ticket-id{font-size:clamp(22px,2.6vw,36px);white-space:nowrap}
+.mini-body .ticket .pair{align-items:baseline;padding-top:5px;gap:6px}.mini-body .ticket .pair span{font-size:11px}.mini-body .ticket .pair b{font-size:12px}
+.case-phone{background:var(--paper);border:1px solid #b8b3a3}
+.case-phone h2{font-size:30px;margin:6px 0 10px}
+.case-phone .rider-body{padding:14px}
+.case-phone .rider-foot{padding:9px 14px}
+.case-phone .repair-list{margin-top:12px;font-size:12px}
+.case-phone .repair-list .line{padding:7px 0}
+.case-phone .option{font-size:12px;margin-top:10px}
+.case-grid{margin-top:33px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.case-grid section{border-top:1px solid var(--ink);padding-top:13px}
+.case-grid h2{font-size:22px;letter-spacing:-.04em;margin:6px 0 10px}
+.case-sources{border-top:1px solid var(--rule);margin-top:30px;padding-top:16px;font-size:13px}
+.case-sources ul{padding-left:18px}
+.case-sources li+li{margin-top:5px}
+@media (max-width:840px){.job{gap:18px;grid-template-columns:minmax(0,1fr) 235px}.ticket-id{font-size:33px}.block{padding:17px}.mini-body{grid-template-columns:minmax(0,1fr)}.mini-body .ticket{display:none}.case-stage{padding:16px}.case-stage .wordmark{font-size:15px}.mini-body table th:nth-child(2),.mini-body table td:nth-child(2){display:none}}
+@media (max-width:635px){.top{height:54px}.top .kicker{display:none}.job,.case-intro,.case-grid{grid-template-columns:1fr}.case-stage{grid-template-columns:minmax(0,1fr)}.case-phone{max-width:390px;justify-self:center;width:100%}.case-intro{gap:18px}.wrap{padding-top:20px}.intro{align-items:flex-start;flex-direction:column}.rider-bg{padding:0;min-height:calc(100dvh - 54px)}.rider{border:0}.context{margin-bottom:10px}.tabs{gap:15px}.ticket-id{font-size:38px}.rider-body h1{font-size:39px}}
+@media(max-width:370px){.rider-body,.rider-foot{padding-inline:15px}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict'
+const app = document.getElementById('app')
+const money = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'})
+const item = Object.freeze({
+  pads:{name:'Rear brake pads',amount:6200,detail:'Parts $28.00 · Labor $34.00'},
+  cable:{name:'Rear brake cable and housing',amount:4400,detail:'Parts $18.00 · Labor $26.00'},
+  clean:{name:'Drivetrain clean',amount:3500,detail:'Clean the chain and cogs'}
+})
+const initialJob = {name:'Jamie Alvarez',phone:'(503) 555-0144',bike:'Ridgeway Commuter',tag:'BW-117',rack:'B / 03',serial:'…6K319',checkedIn:false}
+let job = {...initialJob}
+let decision = null
+let chooseClean = false
+let issued = false
+let error = ''
+const deliveryFailureDemo = new URLSearchParams(location.search).get('delivery') === 'fail'
+let failNextSend = deliveryFailureDemo
+let deliveryFailed = false
+let view = ''
+const steps = ['intake','inspection','estimate','desk-status']
+const currency = cents => money.format(cents / 100)
+const totals = selected => {
+  const subtotal = item.pads.amount + item.cable.amount + (selected ? item.clean.amount : 0)
+  const tax = Math.round(subtotal * .08)
+  return {subtotal,tax,total:subtotal + tax}
+}
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const h = escapeHTML
+const button = (label,action,variant='',extra='') => '<button class="btn '+variant+'" data-action="'+action+'" '+extra+'>'+label+'</button>'
+const pair = (label,value,total=false) => '<div class="pair'+(total?' total':'')+'"><span>'+label+'</span><span class="number">'+value+'</span></div>'
+const amountList = selected => {
+  const amounts = totals(selected)
+  return pair('Subtotal',currency(amounts.subtotal))+pair('Sample tax · 8%',currency(amounts.tax))+pair('Total',currency(amounts.total),true)
+}
+const status = () => decision?.type === 'approved' ? ['Approved',' good'] : decision?.type === 'declined' ? ['Declined',''] : issued ? ['Awaiting rider',''] : job.checkedIn ? ['Open',' good'] : ['Check-in draft','']
+const logo = () => '<b class="wordmark"><span aria-hidden="true"></span>benchwork</b>'
+const header = note => '<header class="top"><div class="hstack">'+logo()+'<span class="kicker">'+note+'</span></div>'+(view==='case'?'':button('Case study','case'))+'</header>'
+function ticket(record = job){
+  return '<section class="ticket" aria-label="Bike rack tag"><div class="ticket-top"><span class="kicker">Workshop tag</span><span class="hole" aria-hidden="true"></span></div><p class="ticket-id mono">'+record.tag+'</p><div class="pair"><span>Rack</span><b class="number">'+record.rack+'</b></div><div class="pair"><span>Bike</span><b>'+h(record.bike)+'</b></div></section>'
+}
+function sidebar(){
+  return '<aside class="stack" aria-label="Service record">'+ticket()+'<section class="details"><h2>Customer & bike</h2><dl><dt>Rider</dt><dd>'+h(job.name)+'</dd><dt>Mobile</dt><dd>'+h(job.phone)+'</dd><dt>Serial</dt><dd class="number">'+job.serial+'</dd><dt>Mechanic</dt><dd>Morgan Hale</dd></dl></section><section class="details"><h2>Job activity</h2><dl class="ledger">'+(decision?'<dt>10:02</dt><dd>'+ (decision.type==='approved'?'Scope authorized':'Estimate declined')+'</dd>':'')+(issued?'<dt>09:42</dt><dd>Estimate 01 sent</dd>':'')+(job.checkedIn?'<dt>09:12</dt><dd>Bike checked in</dd>':'<dt>09:11</dt><dd>Check-in started</dd>')+'</dl></section></aside>'
+}
+function inspection(){
+  return '<section class="block"><div class="blockhead"><h2>Safety inspection</h2><span class="kicker">Morgan Hale · 09:34</span></div><table><thead><tr><th scope="col">Check</th><th scope="col">Finding</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Rear brake pads</td><td><span class="finding">Worn below wear line</span><small>Replace pads.</small></td><td class="condition">Repair</td></tr><tr><td>Rear brake cable</td><td><span class="finding">Cable binds in housing</span><small>Replace cable and housing.</small></td><td class="condition">Repair</td></tr><tr><td>Front brake</td><td>Lever and pads respond normally</td><td class="condition ok">Pass</td></tr><tr><td>Drivetrain</td><td>Chain and cogs are dirty</td><td class="condition neutral">Optional</td></tr></tbody></table></section><section class="block"><div class="blockhead"><h2>Customer report</h2></div><blockquote>“'+h(job.issue || 'The back brake feels weak on the hill by my house.')+'”</blockquote></section><div class="actions"><button class="back" data-action="intake">← Intake</button>'+button('Build estimate','estimate','primary')+'</div>'
+}
+function intake(){
+  const locked = issued ? ' readonly' : ''
+  return '<form id="intake" novalidate><section class="block"><div class="blockhead"><h2>Check-in details</h2><span class="kicker">Walk-in · 09:11</span></div><div class="fields"><label>Rider<input name="name" autocomplete="name" required'+locked+' value="'+h(job.name)+'"></label><label>Mobile<input name="phone" type="tel" autocomplete="tel" required'+locked+' value="'+h(job.phone)+'"></label><label>Bike<input name="bike" required'+locked+' value="'+h(job.bike)+'"></label><label>Reported issue<input name="issue" required'+locked+' value="'+h(job.issue||'The back brake feels weak on the hill by my house.')+'"></label></div>'+(error?'<p class="form-error" role="alert">'+error+'</p>':'')+'</section><section class="block"><div class="blockhead"><h2>Bike on arrival</h2></div><div class="pair"><span>Condition</span><b>Scuff on right bar end</b></div><div class="pair"><span>Accessories</span><b>Front light left attached</b></div><div class="pair"><span>Storage</span><b>Rack B / 03</b></div></section><div class="actions"><p class="secondary">Tag BW-117 reserved for this bike.</p>'+(issued?button('View inspection','inspection','primary'):'<button class="btn primary" type="submit">Save and inspect</button>')+'</div></form>'
+}
+function estimate(){
+  const lines = Object.values(item).map((x,i)=>'<tr><td><span class="finding">'+x.name+'</span><small>'+x.detail+'</small></td><td>'+ (i===2?'Optional':'Required') +'</td><td class="number">'+currency(x.amount)+'</td></tr>').join('')
+  return '<section class="block"><div class="blockhead"><h2>Estimate 01</h2><span class="kicker">'+(issued?'Issued':'Draft')+'</span></div><table class="quote-table"><thead><tr><th scope="col">Service line</th><th scope="col">Scope</th><th scope="col">Price</th></tr></thead><tbody>'+lines+'</tbody></table><div class="receipt">'+pair('Required repair',currency(totals(false).total),true)+pair('With optional clean',currency(totals(true).total),true)+'<p class="secondary">Totals include 8% sample tax.</p></div></section><div class="actions"><p class="secondary">Send to '+h(job.phone)+' · text message preview</p>'+button(issued?'Review sent estimate':deliveryFailed?'Retry text':'Send estimate','issue','primary')+'</div>'+(deliveryFailed?'<p class="note alert" role="alert">The text could not be sent. Estimate 01 is still a draft.</p>':'')
+}
+function deskStatus(){
+  const approved = decision?.type==='approved'
+  const outcome = decision ? approved ? 'Approved work' : 'Estimate declined' : 'Waiting for authorization'
+  const paragraph = decision ? approved ? 'The rider approved the exact work below. You can schedule it on the bench.' : 'The rider declined Estimate 01. Contact them about collection.' : 'Estimate 01 was sent to '+h(job.phone)+'. Keep the bike on Rack B / 03 until the rider responds.'
+  return '<section class="block"><div class="blockhead"><h2>'+outcome+'</h2><span class="kicker">Estimate 01</span></div><p>'+paragraph+'</p>'+(approved?'<div class="progress"><div><span class="kicker">Authorized</span><strong>'+currency(decision.total)+'</strong></div><div><span class="kicker">Scope</span><strong>'+ (decision.clean?'Brake repair + clean':'Brake repair only') +'</strong></div><div><span class="kicker">Rack</span><strong>B / 03</strong></div></div>':'')+'</section><div class="actions">'+(issued?button(decision?'Open rider receipt':'Open rider link','rider','primary'):'')+button('Reset demo','reset','link')+'</div>'
+}
+function workshop(){
+  const labels = ['Intake','Inspection','Estimate','Authorization']
+  const available = [true, job.checkedIn, job.checkedIn, issued]
+  const heading = ['Check in a bike','Inspect the bike','Price the repair','Authorization'][steps.indexOf(view)]
+  const active = status()
+  return header('Workshop / Service desk')+'<main class="wrap"><div class="context"><span class="kicker">Work orders / '+job.tag+'</span><span class="status'+active[1]+'">'+active[0]+'</span></div><div class="job"><div><section class="intro"><div><span class="kicker">Sprocket Workshop · Service desk</span><h1 class="title display" tabindex="-1">'+heading+'</h1><p class="subtitle">'+h(job.bike)+' · '+h(job.name)+'</p></div></section><nav class="tabs" aria-label="Work order steps">'+steps.map((step,i)=>'<button data-action="'+step+'"'+(step===view?' aria-current="step"':'')+(!available[i]?' disabled':'')+'><span>0'+(i+1)+'</span>'+labels[i]+'</button>').join('')+'</nav>'+(view==='intake'?intake():view==='inspection'?inspection():view==='estimate'?estimate():deskStatus())+'</div>'+sidebar()+'</div></main>'
+}
+function repairLines(includeOptional = false){
+  const list = includeOptional ? Object.values(item) : [item.pads,item.cable]
+  return '<div class="repair-list">'+list.map(x=>'<div class="line"><div><p>'+x.name+'</p><small>'+x.detail+'</small></div><span class="number">'+currency(x.amount)+'</span></div>').join('')+'</div>'
+}
+function rider(){
+  const isConfirm = view==='review'
+  const isDecline = view==='decline'
+  const approved = decision?.type==='approved'
+  const isReceipt = Boolean(decision)
+  let content,foot
+  if(isReceipt){
+    content = '<p class="kicker">Estimate 01 · '+(approved?'Authorized 10:02':'Declined 10:02')+'</p><h1 class="display" tabindex="-1">'+(approved?'Repair approved.':'Estimate declined.')+'</h1><p class="lead">'+(approved?'The workshop can start the approved work. We’ll text you when your bike is ready.':'The workshop will hold your bike and contact you about collection.')+'</p>'
+    if(approved)content += '<div class="paid"><p class="kicker">Approved scope</p><b>'+(decision.clean?'Brake repair + drivetrain clean':'Brake repair only')+'</b></div>'+repairLines(decision.clean)
+    foot = approved?'<div class="totals">'+amountList(decision.clean)+'</div><p class="secondary">Pay at collection.</p>':'<p>Amount authorized <b class="number">$0.00</b></p>'
+  } else if(isDecline){
+    content = '<p class="kicker">Estimate 01</p><h1 class="display" tabindex="-1">Decline this estimate?</h1><p class="lead">No work will be authorized. Sprocket Workshop will contact you to arrange collection.</p>'
+    foot = button('Decline estimate','confirm-decline','primary')+button('Back to estimate','rider','link')
+  } else if(isConfirm){
+    content = '<p class="kicker">Estimate 01 · Review scope</p><h1 class="display" tabindex="-1">Confirm the work.</h1><p class="lead">You’re authorizing this work on your '+h(job.bike)+'. Pay at collection.</p>'+repairLines(chooseClean)+'<div class="totals">'+amountList(chooseClean)+'</div>'
+    foot = button('Approve '+currency(totals(chooseClean).total),'approve','primary')+button('Change scope','rider','link')
+  } else {
+    content = '<p class="kicker">Estimate 01 · '+job.tag+'</p><h1 class="display" tabindex="-1">Rear brake repair</h1><p class="lead">'+h(job.bike)+' · '+h(job.name)+'</p><p class="lead">The rear pads are worn and the cable is sticking. Your mechanic recommends replacing both.</p>'+repairLines()+'<label class="option'+(chooseClean?' selected':'')+'"><input type="checkbox" id="clean"'+(chooseClean?' checked':'')+'><span><b>Add drivetrain clean</b><small>Optional · Clean the chain and cogs</small></span><span class="number">'+currency(item.clean.amount)+'</span></label><div class="totals" aria-live="polite">'+amountList(chooseClean)+'</div>'
+    foot = button('Review approval','review','primary')+button('Decline estimate','decline','link')
+  }
+  return header('Rider / Estimate preview')+'<main class="rider-bg"><article class="rider"><header class="rider-head"><div class="hstack"><span class="wordmark">Sprocket Workshop</span><span class="kicker">'+job.tag+'</span></div></header><div class="rider-body">'+content+'</div><div class="rider-foot">'+foot+'</div></article><div class="return-link"><button class="back" data-action="desk-status">← Workshop preview</button></div></main>'
+}
+function caseStudy(){
+  return header('Product design / Service operations')+'<main class="case"><div class="case-intro"><div><span class="kicker">Bicycle service desk · Work order BW-117</span><h1 class="display" tabindex="-1">Benchwork</h1></div><div><p>One work order, from a bike on the rack to the exact work its rider authorizes.</p>'+button('Run the prototype','start','primary')+'</div></div><div class="case-stage"><article class="mini-desktop" aria-label="Workshop inspection preview"><div class="mini-bar">'+logo()+'<span class="kicker">Workshop / Service desk</span></div><div class="mini-body"><div><p class="kicker">Work orders / BW-117</p><h2 class="display">Inspect the bike</h2><div class="mini-lines"><table><thead><tr><th scope="col">Check</th><th scope="col">Finding</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Rear brake pads</td><td>Worn below wear line</td><td class="condition">Repair</td></tr><tr><td>Rear brake cable</td><td>Cable binds in housing</td><td class="condition">Repair</td></tr><tr><td>Front brake</td><td>Lever and pads respond normally</td><td class="condition ok">Pass</td></tr><tr><td>Drivetrain</td><td>Chain and cogs are dirty</td><td>Optional</td></tr></tbody></table></div></div>'+ticket(initialJob)+'</div></article><article class="case-phone" aria-label="Rider estimate preview"><header class="rider-head"><div class="hstack"><span class="wordmark">Sprocket Workshop</span><span class="kicker">BW-117</span></div></header><div class="rider-body"><p class="kicker">Estimate 01</p><h2 class="display">Rear brake repair</h2>'+repairLines()+'<div class="option"><span aria-hidden="true">□</span><span><b>Drivetrain clean</b><small>Optional</small></span><span class="number">$35.00</span></div></div><div class="rider-foot">'+pair('Total incl. sample tax',currency(totals(false).total),true)+'</div></article></div><div class="case-grid"><section><span class="kicker">Intake</span><h2>Find the bike</h2><p>The ticket, rack location and serial suffix stay in view while a mechanic checks the bike. The paper tag provides the same lookup key as the work order.</p></section><section><span class="kicker">Inspection</span><h2>Show the finding</h2><p>Each result connects a named check to a finding and an action. Required brake work and an optional drivetrain clean carry through to the estimate.</p></section><section><span class="kicker">Authorization</span><h2>Show the agreed price</h2><p>The original cover showed two possible totals. V2 starts at '+currency(totals(false).total)+' and adds the '+currency(item.clean.amount)+' clean only on request, for '+currency(totals(true).total)+' with sample tax. The confirmation and workshop record repeat the agreed scope and total.</p></section></div><section class="case-sources"><p><strong>Reference studies</strong></p><ul><li><a href="https://repaircms.com/bike-repair-shop-software/">RepairCMS bike work orders and printed labels</a> informed the persistent rack tag and customer context.</li><li><a href="https://www.hubtiger.com/en-gb/repair-management-software">Hubtiger’s workshop workflow</a> informed the sequence from digital job card to rider approval.</li><li><a href="https://www.figma.com/design/s9BCZecHZONkCKanMv4VHQ?node-id=5-2">Original Benchwork study</a> established Estimate 01 and the required and optional scope.</li></ul><p>Fictional job with sample parts, labor and tax. The prototype simulates texting and authorization locally. No payment collection, production system integration or user testing.</p></section></main>'
+}
+function draw(next = view, moveFocus = true){
+  view = next
+  app.innerHTML = view==='case' ? caseStudy() : steps.includes(view) ? workshop() : rider()
+  if(moveFocus){
+    window.scrollTo(0,0)
+    document.querySelector('h1')?.focus({preventScroll:true})
+  }
+}
+function go(next){
+  if(steps.includes(next) || next==='case') draw(next)
+  else if(issued) draw(next)
+}
+app.addEventListener('click', event => {
+  const control = event.target.closest('[data-action]')
+  if(!control || control.disabled) return
+  const action = control.dataset.action
+  switch(action){
+    case 'start':
+      go('intake')
+      break
+    case 'reset':
+      job = {...initialJob}
+      decision = null
+      chooseClean = false
+      issued = false
+      error = ''
+      deliveryFailed = false
+      failNextSend = deliveryFailureDemo
+      go('intake')
+      break
+    case 'issue':
+      if(failNextSend){
+        failNextSend = false
+        deliveryFailed = true
+        draw('estimate',false)
+        app.querySelector('[data-action=issue]').focus()
+        break
+      }
+      deliveryFailed = false
+      issued = true
+      go('desk-status')
+      break
+    case 'approve':
+      if(!decision)decision = {type:'approved',clean:chooseClean,total:totals(chooseClean).total}
+      go('receipt')
+      break
+    case 'confirm-decline':
+      if(!decision)decision = {type:'declined',total:0}
+      go('receipt')
+      break
+    default:
+      go(action)
+  }
+})
+app.addEventListener('submit', event => {
+  event.preventDefault()
+  if(issued)return
+  const fields = Object.fromEntries(new FormData(event.target))
+  Object.keys(fields).forEach(key => { fields[key] = fields[key].trim() })
+  const digits = fields.phone.replace(/\D/g,'')
+  if(!fields.name || !fields.bike || !fields.issue || digits.length < 10 || digits.length > 15){
+    error = 'Enter the rider, a mobile number, the bike and the reported issue.'
+    job = {...job,...fields}
+    draw('intake',false)
+    app.querySelector('.form-error').tabIndex = -1
+    app.querySelector('.form-error').focus()
+    return
+  }
+  error = ''
+  job = {...job,...fields,checkedIn:true}
+  go('inspection')
+})
+app.addEventListener('change', event => {
+  if(event.target.id==='clean'){
+    chooseClean = event.target.checked
+    const label = event.target.closest('.option')
+    label.classList.toggle('selected',chooseClean)
+    app.querySelector('.totals').innerHTML = amountList(chooseClean)
+  }
+})
+draw(location.hash==='#prototype'?'intake':'case',false)
+</script>
+</body>
+</html>

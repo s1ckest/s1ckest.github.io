@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252139">
+<title>Side Door / Venue arrival guide</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the route guide</a>
+<header class="mast">
+ <a class="brand" href="#" aria-label="Side Door, top of page"><span class="mark" aria-hidden="true">↳</span> SIDE DOOR</a>
+ <nav aria-label="Case study"><a href="#guide">Try the route ↗</a><a href="#decisions">Design notes</a></nav>
+</header>
+<main>
+ <section class="cover" aria-labelledby="cover-title">
+  <div class="cover-copy">
+   <p class="label">JOINERY ARTS CENTRE / ARRIVAL GUIDE</p>
+   <h1 id="cover-title">Find the<br>right door.</h1>
+   <p class="intro">A step-free arrival guide for the last stretch between the ticket kiosk and a theatre entrance.</p>
+   <a class="cover-link" href="#guide">Walk the prototype <span aria-hidden="true">↓</span></a>
+   <p class="edition label">SIDE DOOR — V2 / PORTFOLIO CONCEPT</p>
+  </div>
+  <figure class="cover-map">
+   <img src="arrival-map.svg" alt="Site plan linking the forecourt ticket kiosk and Door B at the courtyard wall. Another path leads around the workshop to Door C.">
+   <figcaption><span>JOINERY ARTS CENTRE</span><span>ILLUSTRATIVE SITE PLAN · NOT TO SCALE</span></figcaption>
+  </figure>
+ </section>
+
+ <section id="guide" class="guide" aria-labelledby="guide-title">
+  <div class="guide-copy">
+   <p class="label">INTERACTIVE PROTOTYPE</p>
+   <h2 id="guide-title">Start at the ticket kiosk.</h2>
+   <p>Choose a scenario to see how the guide handles an ordinary arrival, a closed entrance, or a loss of signal. The guide gives you landmarks to match as you go.</p>
+   <fieldset>
+    <legend class="label">DEMO SCENARIO</legend>
+    <label><input type="radio" name="scenario" value="normal" checked><span>Courtyard entrance open</span></label>
+    <label><input type="radio" name="scenario" value="closure"><span>Courtyard entrance closed</span></label>
+    <label><input type="radio" name="scenario" value="offline"><span>Signal lost after saving</span></label>
+   </fieldset>
+   <p class="caption">The venue, routes and status times are fictional. Changing scenarios resets this demo to the kiosk.</p>
+  </div>
+  <div class="device" aria-label="Side Door mobile route demo">
+   <header class="device-bar"><strong>Joinery Arts Centre</strong><span>ARRIVAL GUIDE</span></header>
+   <div class="device-content">
+    <div class="status" id="status" role="status"></div>
+    <p class="label app-kicker" id="app-kicker">STEP-FREE ROUTE</p>
+    <h3 id="route-title" tabindex="-1"></h3>
+    <p id="route-meta" class="route-meta"></p>
+    <nav class="tabs" aria-label="Route format">
+     <button type="button" data-view="map" aria-pressed="true">Map</button>
+     <button type="button" data-view="directions" aria-pressed="false">Directions</button>
+    </nav>
+    <div id="view"></div>
+    <div id="route-actions"></div>
+    <p id="announcement" class="sr-only" role="status"></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="decisions" class="decisions" aria-labelledby="decisions-title">
+  <div class="case-head"><p class="label">DESIGN NOTES</p><h2 id="decisions-title">The map ends<br>at a real object.</h2></div>
+  <div class="case-content">
+   <div class="decision">
+    <h3>Pair each turn with something you can recognize.</h3>
+    <p>A route line can tell you to turn, but a blue sign and a yellow door tell you when you’ve arrived. The map and written directions use the same landmark names. The door view keeps the shape and signage readable without color.</p>
+   </div>
+   <div class="decision">
+    <h3>Treat an entrance closure as a new decision.</h3>
+    <p>The status message names the closed door before it offers Door C. The visitor confirms they’re at the kiosk before starting the 94 m alternate, so the guide doesn’t silently recalculate from an unknown location.</p>
+   </div>
+   <div class="decision">
+    <h3>Carry the instructions, age the status.</h3>
+    <p>The offline scenario keeps both sets of directions in the guide. It downgrades the cached status to “Unconfirmed” and shows when it was saved. Visitors at a closed entrance are directed to the staffed foyer.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="references" aria-labelledby="references-title">
+  <div><p class="label">REFERENCE STUDY</p><h2 id="references-title">What informed the guide</h2></div>
+  <div class="reference-list">
+   <article><h3><a href="https://www.barbican.org.uk/sites/default/files/documents/2025-08/Feel%20the%20Sound%20Visual%20Story_Final_170725.pdf#page=4">Barbican / Feel the Sound Visual Story ↗</a></h3><p>The Silk Street entry uses a view from outside and describes which doors open automatically. Side Door pairs an entrance drawing with a description of its approach, sign and door operation.</p></article>
+   <article><h3><a href="https://content.tfl.gov.uk/city-of-london-walking-map.pdf#page=1">Transport for London / City walking map ↗</a></h3><p>TfL calls out landmarks and marks slopes separately from the route line. Side Door labels a few anchors directly and keeps route type in text.</p></article>
+   <article><h3><a href="https://www.accessable.co.uk/london-borough-of-harrow/harrow-council/access-guides/harrow-arts-centre-elliott-hall-theatre">AccessAble / Elliott Hall Theatre ↗</a></h3><p>The guide records the threshold and door configuration at each entrance. Side Door leaves dimensions unconfirmed until a venue survey establishes them.</p></article>
+  </div>
+ </section>
+
+ <section class="evaluation" aria-labelledby="validation-title">
+  <div><p class="label">VALIDATION PLAN</p><h2 id="validation-title">Walk it before launch.</h2></div>
+  <div><p>For a field trial, ask first-time visitors with different mobility and vision needs to find both doors from the kiosk in daylight and after dark. Log wrong doors, missed turns, pauses to reread, and requests for staff help.</p><p>Have venue staff confirm grades, thresholds, widths, lighting and the closure update procedure. Then test a cold launch after losing signal. This prototype simulates cached states. It has no venue feed, geolocation or field-test results.</p></div>
+ </section>
+</main>
+<footer><a href="#" class="brand"><span class="mark" aria-hidden="true">↳</span> SIDE DOOR</a><a href="https://www.figma.com/design/51xvWX1w0uTPeOnB9N5KBf?node-id=5-2">Original Figma case study ↗</a></footer>
+</body>
+</html>

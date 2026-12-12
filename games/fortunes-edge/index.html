@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fortune's Edge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+  <script src="sketch.js"></script>
+</head>
+<body>
+  <!-- p5 canvas fills the window behind everything -->
+  <div id="stage"></div>
+
+  <header id="hud">
+    <div class="hud-block timer-block tip tip-down" id="timerBlock" hidden data-tip="Real elapsed time. It never pauses: shopping, defeats and page refreshes all count.">
+      <div class="label">⏱ Speedrun</div>
+      <div class="value timer" id="hudTimer">00:00.00</div>
+    </div>
+    <div class="hud-block">
+      <div class="label" id="hudStage">Stage 1 / 6</div>
+      <div class="value" id="hudArea">Village</div>
+    </div>
+    <div class="hud-block">
+      <div class="label">Foe</div>
+      <div class="value" id="hudMonster">Slime</div>
+      <div id="pips" aria-label="defeats this stage"></div>
+    </div>
+    <div class="hud-block hearts-block tip tip-down" data-tip="Monsters counterattack every few clicks. Lose all hearts and you're defeated. Defeating a monster restores one heart.">
+      <div class="label">Health</div>
+      <div id="hearts" class="hearts" aria-label="hearts"></div>
+      <div class="sub" id="hudArmor">👕 No Armor</div>
+    </div>
+    <div class="hud-block hide-sm">
+      <div class="label">Weapon</div>
+      <div class="value" id="hudWeapon">Wooden Sword</div>
+      <div class="sub" id="hudHits">1 hit / click</div>
+    </div>
+    <div class="hud-block tip tip-down" data-tip="Chance that one click defeats the monster: 1 − (1 − per-hit)^hits, including crits.">
+      <div class="label">Defeat chance / click</div>
+      <div class="value big" id="hudChance">40%</div>
+    </div>
+    <div class="hud-block coin-block">
+      <span id="coinIcon" class="coin-icon" aria-hidden="true"></span>
+      <span id="hudCoins">0</span>
+    </div>
+  </header>
+
+  <div id="tutorial" hidden>
+    <span class="tut-badge">Tutorial</span>
+    <p id="tutText"></p>
+    <button id="tutSkip" class="btn-ghost">Skip</button>
+  </div>
+
+  <div id="battleUI">
+    <div id="odds" class="tip tip-up" data-tip="Each hit rolls independently. A click stops rolling the moment one hit succeeds.">
+      <div class="odds-row"><span>Base</span><b id="oddsBase">40%</b></div>
+      <div class="odds-row"><span>Per hit</span><b id="oddsHit">40%</b></div>
+      <div class="odds-row"><span id="oddsHitsLbl">× 1 hit</span><b id="oddsClick">40%</b></div>
+      <div class="odds-row" id="oddsCritRow" hidden><span>Crit</span><b id="oddsCrit">0%</b></div>
+      <div class="odds-row enemy-row"><span id="oddsEnemyLbl">Enemy hit</span><b id="oddsEnemy">20%</b></div>
+      <div id="potionBadge" hidden>🧪 <span id="potionLeft">0</span> clicks</div>
+    </div>
+    <div class="action-row">
+      <button id="attackBtn">⚔️ Attack <kbd>Space</kbd></button>
+      <button id="healBtn" class="heal-btn" title="Drink a Healing Potion (one per monster)">💖 <span id="healCount">0</span> <kbd>H</kbd></button>
+    </div>
+  </div>
+
+  <aside id="panel" aria-hidden="true">
+    <div class="panel-head">
+      <h2 id="panelTitle">Shop</h2>
+      <button id="panelClose" class="btn-ghost" aria-label="Back to battle">✕</button>
+    </div>
+    <div id="panelBody"></div>
+  </aside>
+
+  <nav id="nav">
+    <button data-tab="battle" class="active"><span>⚔️</span>Battle</button>
+    <button data-tab="shop" id="tabShop"><span>🛒</span>Shop</button>
+    <button data-tab="equip"><span>🛡️</span>Equipment</button>
+    <button data-tab="records"><span>🏆</span>Records</button>
+    <button data-tab="settings"><span>⚙️</span>Settings</button>
+  </nav>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <div id="dialog" class="overlay" hidden>
+    <div class="dialog-box">
+      <div class="portrait" id="dlgPortrait"></div>
+      <div class="dialog-main">
+        <div class="speaker" id="dlgWho"></div>
+        <p id="dlgText"></p>
+        <div class="hint">Click or press Space ▸</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="difficultyPick" class="overlay" hidden>
+    <div class="victory-box diff-box">
+      <h1 id="pickTitle">Fortune's Edge</h1>
+      <div id="menuModes" class="mode-toggle"></div>
+      <p class="victory-sub" id="menuNote"></p>
+      <div id="menuContinue"></div>
+      <div id="diffCards" class="diff-cards"></div>
+      <button id="menuBack" class="btn-ghost menu-back" hidden>← Back to the game</button>
+    </div>
+  </div>
+
+  <div id="defeat" class="overlay" hidden>
+    <div class="victory-box defeat-box">
+      <div class="crown" id="defeatIcon">💔</div>
+      <h1 id="defeatTitle">You Were Defeated</h1>
+      <p class="victory-sub" id="defeatSub"></p>
+      <div id="defeatStats" class="stat-grid"></div>
+      <p class="defeat-clock" id="defeatClock" hidden></p>
+      <div class="victory-actions">
+        <button id="retryBtn" class="btn-gold"><span id="retryLabel">⟳ Retry</span> <kbd>Enter</kbd></button>
+        <button id="defeatMenuBtn" class="btn-gold" hidden>Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="victory" class="overlay" hidden>
+    <div class="victory-box">
+      <div class="crown">👑</div>
+      <h1>Victory!</h1>
+      <div id="pbBanner" class="pb-banner" hidden>★ NEW PERSONAL BEST! ★</div>
+      <div id="victoryTime" class="victory-time" hidden></div>
+      <p class="victory-sub">The Hollow King has fallen and the kingdom's fortune is restored.</p>
+      <div id="victoryStats" class="stat-grid"></div>
+      <div class="victory-actions">
+        <button id="restartRunBtn" class="btn-gold" hidden>⟳ Restart Speedrun</button>
+        <button id="newGameBtn" class="btn-gold">Main Menu</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

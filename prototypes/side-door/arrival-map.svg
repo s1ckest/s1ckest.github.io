@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="611" viewBox="0 0 680 611">
+ <defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#6f6283" stroke-width="0.65"/></pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="m0 9 9-9m-2 11 4-4m-13-4 4-4" fill="none" stroke="#635475" stroke-width="1"/></pattern>
+  <pattern id="pave" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".65" fill="#99899b"/></pattern>
+ </defs>
+ <path fill="#33294c" d="M0 0h680v611H0z"/>
+ <path fill="url(#grid)" opacity=".54" d="M0 0h680v611H0z"/>
+ <g fill="none" stroke="#907f9c" stroke-width="1.3">
+  <path d="M66 103H311v118h85V103h173v330h-60v43H143v50H67Z"/>
+  <path d="M66 103H311v118h85V103h173v330h-60v43H143v50H67Z" stroke-dasharray="3 5" transform="translate(8 7)" opacity=".65"/>
+  <path d="M74 415H231v-65h91V245h122V143h98v219h-39v84H190v68H74z" fill="url(#pave)"/>
+ </g>
+ <g fill="#4a3c61" stroke="#b2a0bb" stroke-width="1.8">
+  <path d="M96 124h190v137H174v77H96z"/>
+  <path d="M350 270h111V168h52v213h-57v41H298v-60h52z"/>
+  <path d="M103 364h69v23h-69z"/>
+  <path d="M204 442h25v45h-25z"/>
+ </g>
+ <path d="M96 124h190v137H174v77H96zM350 270h111V168h52v213h-57v41H298v-60h52z" fill="url(#hatch)"/>
+ <g fill="none" stroke="#b5a0be" stroke-width="1.3">
+  <path d="M115 129v195m37-195v190m31-190v123m29-123v123m34-123v123M387 275v140m35-140v140m56-241v201m20-201v201" opacity=".42"/>
+  <path d="M273 275v58m-7-51 14-14m-14 30 14-14m-14 30 14-14m-14 31 14-14M518 420h37m-32-5v12m10-12v12m10-12v12"/>
+  <path d="M92 470h26v19H92zM105 470v-7m-13 26-5 5m31-5 5 5"/>
+ </g>
+ <g font-family="monospace" fill="#e1d5e2" font-size="13" letter-spacing="1.2">
+  <text x="112" y="150">TICKET HALL</text><text x="393" y="405">WORKSHOP</text>
+  <text x="83" y="546">FORECOURT</text><text x="333" y="199">COURTYARD</text>
+ </g>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M142 480h336q50 0 50-46v-81h-19" stroke="#e3cae1" stroke-width="5" stroke-dasharray="1 11"/>
+  <path d="M142 480v-64h113v-92h72v-90h99" stroke="#f5d56c" stroke-width="8"/>
+  <path d="m218 408 8 8-8 8m101-145 8-8 8 8m20-53 8 8-8 8" stroke="#33294c" stroke-width="3"/>
+ </g>
+ <g font-family="Arial,sans-serif" font-weight="700">
+  <rect x="111" y="451" width="62" height="59" fill="#f5d56c" stroke="#33294c" stroke-width="4"/>
+  <text x="142" y="494" font-size="36" fill="#252139" text-anchor="middle">01</text>
+  <rect x="232" y="301" width="46" height="46" fill="#f5d56c" stroke="#33294c" stroke-width="4"/>
+  <text x="255" y="333" font-size="24" fill="#252139" text-anchor="middle">02</text>
+  <path d="M432 201v-14h124" stroke="#f5d56c" fill="none"/>
+  <rect x="397" y="201" width="66" height="64" fill="#f5d56c" stroke="#33294c" stroke-width="4"/>
+  <text x="430" y="247" font-size="43" fill="#252139" text-anchor="middle">B</text>
+  <rect x="492" y="335" width="39" height="39" fill="#33294c" stroke="#f1d8e9" stroke-width="2"/>
+  <text x="511.5" y="362" font-size="24" fill="#f1d8e9" text-anchor="middle">C</text>
+  <text x="480" y="174" font-size="21" fill="#f5d56c">Door B</text>
+  <text x="545" y="361" font-size="16" fill="#f1d8e9">Door C</text>
+  <text x="86" y="421" font-size="17" fill="#f5d56c">Ticket kiosk</text>
+  <text x="194" y="290" font-size="16" fill="#f5d56c">Blue sign</text>
+ </g>
+ <g font-family="monospace" fill="#fff1d9" font-size="12" letter-spacing="1">
+  <path d="M56 64h38M63 57v14m24-14v14" stroke="#fff1d9"/>
+  <text x="107" y="69">SITE PLAN</text>
+  <path d="M581 82V47m-8 8 8-8 8 8" stroke="#fff1d9" fill="none"/>
+  <text x="581" y="96" text-anchor="middle">N</text>
+  <path d="M327 554h34" stroke="#f5d56c" stroke-width="4"/><text x="373" y="558">72 M TO DOOR B</text>
+  <path d="M327 575h34" stroke="#e3cae1" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round"/><text x="373" y="580">94 M TO DOOR C</text>
+ </g>
+</svg>
