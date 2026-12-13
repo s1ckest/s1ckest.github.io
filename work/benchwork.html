@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchwork: Bike shop service desk | Matthew Lee</title>
+<meta name="description" content="A service desk for a bike shop: one work order, from a bike on the rack to the exact work its rider authorizes.">
+<meta property="og:title" content="Benchwork: Bike shop service desk | Matthew Lee">
+<meta property="og:description" content="A service desk for a bike shop: one work order, from a bike on the rack to the exact work its rider authorizes.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/benchwork.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/benchwork.html">
+<meta property="og:image" content="https://s1ckest.github.io/https://s1ckest.github.io/img/benchwork/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 7 of 15</span></div>
+  <h1>Benchwork</h1>
+  <p class="lede">A service desk for a bike repair shop. One work order follows a bike from the rack to the exact work its rider agrees to pay for.</p>
+  <div class="try"><a class="pill" href="../prototypes/benchwork/index.html">Try the prototype</a><span class="try-note">Opens the working prototype. The shop, rider, parts and prices are sample data.</span></div>
+  <dl class="meta"><div><dt>Role</dt><dd>Product design, service concept</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built in</dt><dd>Figma, plus a coded prototype</dd></div><div><dt>Figma file</dt><dd><a href="https://www.figma.com/design/s9BCZecHZONkCKanMv4VHQ/">Open in Figma</a></dd></div></dl>
+  <figure class="shot lead full"><img src="../img/benchwork/intake.jpg" alt="Benchwork check-in screen for work order BW-117, with the workshop tag and rider details" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Check-in for work order BW-117 at the fictional Sprocket Workshop.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose"><h2>The problem</h2><p>At a busy repair shop, a bike, its paper tag, the mechanic's findings, and the rider's yes can all drift apart. If the estimate shows two possible totals, nobody is sure which one the rider agreed to.</p><h2>What I designed</h2><ul><li><strong>A four-step work order:</strong> intake, inspection, estimate, and authorization.</li><li><strong>A workshop tag that stays in view</strong> with the rack spot and bike, matching the printed tag on the bike.</li><li><strong>A rider view of the estimate</strong>, sent by text, where the rider approves the repair, adds the optional clean, or declines.</li><li><strong>The failure state:</strong> if the text can't be sent, the estimate stays a draft.</li></ul></div>
+  <div class="pair"><figure class="shot"><img src="../img/benchwork/inspect.jpg" alt="Benchwork inspection with each check, its finding and the result" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Each check connects to a finding and an action.</figcaption></figure><figure class="shot"><img src="../img/benchwork/estimate.jpg" alt="Benchwork estimate with required brake work, an optional drivetrain clean and two totals" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Required work and the optional clean carry through to the estimate.</figcaption></figure></div>
+  <div class="prose"><h2>Decisions that mattered</h2><ol class="key decisions"><li><span class="ball" aria-hidden="true">1</span><span><strong>Find the bike first.</strong> The ticket number, rack location, and serial suffix stay on screen while a mechanic works. The paper tag uses the same lookup key as the work order.</span></li><li><span class="ball" aria-hidden="true">2</span><span><strong>Show the finding behind each line.</strong> Every result names the check, what was found, and what to do, so the required brake work and the optional clean are clear before any price appears.</span></li><li><span class="ball" aria-hidden="true">3</span><span><strong>Show the agreed price, once.</strong> An earlier version showed two totals side by side. This one starts at $114.48 and adds the $35 clean only if the rider asks, for $152.28 with sample tax. The confirmation and the shop record repeat the scope and total.</span></li></ol></div>
+  <figure class="shot"><img src="../img/benchwork/rider.jpg" alt="Rider estimate for a rear brake repair with an optional drivetrain clean checkbox and a total of $114.48" width="1440" height="900" loading="lazy" decoding="async"><figcaption>What the rider sees: the repair, an optional add-on, and one total.</figcaption></figure>
+  <div class="prose"><h2>What informed it</h2><p>RepairCMS's bike work orders and printed labels shaped the persistent rack tag. Hubtiger's workshop flow shaped the order from digital job card to rider approval.</p><h2>Where it stands</h2><p class="note">Benchwork is a design concept with a fictional job and sample parts, labor, and tax. The prototype simulates texting and approval in the browser. There's no payment, no connection to a real shop system, and no user testing yet.</p></div>
+  <div class="prose"><div class="try end"><a class="pill" href="../prototypes/benchwork/index.html">Try the prototype</a></div></div>
+</div>
+<div class="wrap"><div class="next"><a href="milepost.html" aria-label="Next project: Milepost"><span><strong>Milepost</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>

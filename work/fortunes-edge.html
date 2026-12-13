@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortune's Edge: Probability RPG | Matthew Lee</title>
+<meta name="description" content="A browser RPG built in p5.js for a Game Design course, where every hit is a dice roll.">
+<meta property="og:title" content="Fortune's Edge: Probability RPG | Matthew Lee">
+<meta property="og:description" content="A browser RPG built in p5.js for a Game Design course, where every hit is a dice roll.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/fortunes-edge.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/fortunes-edge.html">
+<meta property="og:image" content="https://s1ckest.github.io/https://s1ckest.github.io/img/fortunes-edge/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 14 of 15</span></div>
+  <h1>Fortune's Edge</h1>
+  <p class="lede">A browser RPG where monsters have no health bar. Every hit is a dice roll, and you spend your winnings to tilt the odds.</p>
+  <div class="try"><a class="pill" href="../games/fortunes-edge/index.html">Play the game</a><span class="try-note">Runs in your browser. Space attacks, H drinks a potion, and 1 to 5 switch tabs.</span></div>
+  <dl class="meta"><div><dt>Role</dt><dd>Design and development, solo</dd></div><div><dt>Year</dt><dd>Fall 2026</dd></div><div><dt>Built with</dt><dd>p5.js, JavaScript</dd></div><div><dt>Course</dt><dd>Game Design</dd></div></dl>
+  <figure class="shot lead full"><img src="../img/fortunes-edge/battle.jpg" alt="Fortune&#x27;s Edge battle with the hero defeating a slime, coins flying, and the odds panel" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Stage 1. The odds panel shows the chance that one click wins.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose"><h2>The idea</h2><p>Fortune's Edge is a clicker RPG built on probability. Each click rolls to defeat the monster outright, and every swing earns coins either way. You spend coins on swords that swing more times per click, armor, charms, and potions, then fight through six stages to the Hollow King.</p><h2>What I built</h2><ul><li><strong>Two modes:</strong> a story Adventure with a tutorial, and a Speedrun with a clock that never pauses.</li><li><strong>Two difficulties:</strong> Easy, where a defeat costs 20% of your coins, and Hard, where a defeat ends the run.</li><li><strong>A shop and equipment</strong> with swords, armor, charms, coin upgrades, and potions.</li><li><strong>Saves and records</strong> kept separately for each mode, with a top-five board per difficulty.</li></ul></div>
+  <div class="pair"><figure class="shot"><img src="../img/fortunes-edge/menu.jpg" alt="Fortune&#x27;s Edge main menu with Adventure and Speedrun modes and Easy and Hard odds" width="1440" height="900" loading="lazy" decoding="async"><figcaption>The menu shows each difficulty's odds before you start.</figcaption></figure><figure class="shot"><img src="../img/fortunes-edge/shop.jpg" alt="Fortune&#x27;s Edge shop listing swords and armor with how each changes the odds" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Each item shows how it changes your odds.</figcaption></figure></div>
+  <div class="prose"><h2>What playtesting changed</h2><p>After playtesting with three players, I added enemy counterattacks and player health. Monsters now fight back every few clicks, you have three hearts, and defeating a monster restores one. Armor lowers the chance an enemy lands a hit, and potions restore a heart once per monster.</p><h2>Decisions that mattered</h2><ol class="key decisions"><li><span class="ball" aria-hidden="true">1</span><span><strong>Show the math.</strong> The odds panel shows the base chance, the chance per hit, and the chance per click, so players can see why an upgrade helps.</span></li><li><span class="ball" aria-hidden="true">2</span><span><strong>Make the counterattack readable.</strong> A meter above the monster fills once per click and warns when the next click triggers an attack.</span></li><li><span class="ball" aria-hidden="true">3</span><span><strong>Tune Hard with a simulation.</strong> A balance simulation in the test script plays many runs with a simulated player. With the current settings, about one Hard run in five reaches the end.</span></li></ol></div>
+  <div class="prose"><div class="try end"><a class="pill" href="../games/fortunes-edge/index.html">Play the game</a></div></div>
+</div>
+<div class="wrap"><div class="next"><a href="hollow-mask.html" aria-label="Next project: Hollow Mask"><span><strong>Hollow Mask</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay: Driverless ride passenger screen | Matthew Lee</title>
+<meta name="description" content="A passenger touchscreen for driverless rides that shows what the vehicle has confirmed, including when you can get out.">
+<meta property="og:title" content="Relay: Driverless ride passenger screen | Matthew Lee">
+<meta property="og:description" content="A passenger touchscreen for driverless rides that shows what the vehicle has confirmed, including when you can get out.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/relay.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/relay.html">
+<meta property="og:image" content="https://s1ckest.github.io/https://s1ckest.github.io/img/relay/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 9 of 15</span></div>
+  <h1>Relay</h1>
+  <p class="lede">A touchscreen for passengers in a driverless car. It answers the question riders actually have: when can I get out?</p>
+  <div class="try"><a class="pill" href="../prototypes/relay/index.html">Try the prototype</a><span class="try-note">Opens the cabin screen. Use the event buttons under it to move the ride along. Approvals, door status and support calls are simulated.</span></div>
+  <dl class="meta"><div><dt>Role</dt><dd>Product design, autonomous vehicle concept</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built in</dt><dd>Figma, plus a coded prototype</dd></div><div><dt>Figma file</dt><dd><a href="https://www.figma.com/design/dkbeaaL6N0lpIsrdl9DP5o/">Open in Figma</a></dd></div></dl>
+  <figure class="shot lead full"><img src="../img/relay/riding.jpg" alt="Relay cabin screen during a ride, showing 14 minutes to Alder Library and a route map" width="1440" height="620" loading="lazy" decoding="async"><figcaption>During an ordinary ride, the map gives context.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose"><h2>The problem</h2><p>With no driver to ask, a passenger depends on the screen to know what the car is doing. If it says "stopping" before the car has agreed to stop, or shows the exit before the door is confirmed, people make the wrong move. The screen should only say what the vehicle has actually confirmed.</p><h2>What I designed</h2><ul><li><strong>A cabin screen</strong> for boarding, riding, delays, reroutes, and arrival.</li><li><strong>An early-stop flow</strong> that separates request sent, request accepted, vehicle stopped, and exit available.</li><li><strong>The hard cases:</strong> no acknowledgment, a rejected request, an update the screen can't explain, and a support call that fails the first time.</li></ul></div>
+  <div class="pair"><figure class="shot"><img src="../img/relay/accepted.jpg" alt="Relay after an early stop request is accepted, with a four-step timeline" width="1440" height="620" loading="lazy" decoding="async"><figcaption>After a stop request, the map gives way to a timeline of confirmed events.</figcaption></figure><figure class="shot"><img src="../img/relay/exit.jpg" alt="Relay showing the right-side exit is available, with a cabin diagram" width="1440" height="620" loading="lazy" decoding="async"><figcaption>At exit, the screen shows which door is confirmed.</figcaption></figure></div>
+  <div class="prose"><h2>Decisions that mattered</h2><ol class="key decisions"><li><span class="ball" aria-hidden="true">1</span><span><strong>Lead with what the car reports.</strong> The vehicle's confirmed state takes priority over navigation detail. Each step of a stop only lights up once the car confirms it.</span></li><li><span class="ball" aria-hidden="true">2</span><span><strong>Change the layout when the event changes.</strong> An earlier version kept a large map on every screen. Now the map is for normal riding, a stop swaps it for a short timeline, and the exit shows the door side.</span></li><li><span class="ball" aria-hidden="true">3</span><span><strong>Never resend blindly.</strong> If a stop request isn't acknowledged, retry checks the existing request instead of sending a new one, and ride support is always one tap away.</span></li></ol></div>
+  <div class="prose"><h2>What informed it</h2><p>Google Design's Waymo case study describes a status layer for rider updates. Waymo's rider help documents pull-over requests and support from the cabin screen. Zoox documents a separate hardware call button, which suggests the touchscreen needs a backup way to get help. NHTSA defines what being a passenger means in a Level 4 vehicle.</p><h2>How I'd test it</h2><p>In a stationary cabin mock-up, ask riders to tell apart acknowledged, stopped, and exit available. Add a missing confirmation and a failed support call. Measure wrong interpretations, the time it takes to find help, and whether the controls are reachable from each seat.</p><h2>Where it stands</h2><p class="note">Relay is a design concept. The prototype simulates trip progress, door confirmation, and support. It doesn't control a vehicle, open a door, or connect to anyone.</p></div>
+  <div class="prose"><div class="try end"><a class="pill" href="../prototypes/relay/index.html">Try the prototype</a></div></div>
+</div>
+<div class="wrap"><div class="next"><a href="leo-jewelers.html" aria-label="Next project: Leo Jewelers"><span><strong>Leo Jewelers</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>

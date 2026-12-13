@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milepost: In-car navigation | Matthew Lee</title>
+<meta name="description" content="In-car navigation for a center display: plan in Park, follow one cue in Drive, and say so when GPS drops.">
+<meta property="og:title" content="Milepost: In-car navigation | Matthew Lee">
+<meta property="og:description" content="In-car navigation for a center display: plan in Park, follow one cue in Drive, and say so when GPS drops.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/milepost.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/milepost.html">
+<meta property="og:image" content="https://s1ckest.github.io/https://s1ckest.github.io/img/milepost/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 8 of 15</span></div>
+  <h1>Milepost</h1>
+  <p class="lede">Navigation for a car's center display that steps back while you drive. Plan in Park, follow one cue in Drive, and be honest when the position is uncertain.</p>
+  <div class="try"><a class="pill" href="../prototypes/milepost/index.html#bench">Try the simulator</a><span class="try-note">Opens the working prototype. Gear, GPS and the trip are simulated, and the map is illustrative.</span></div>
+  <dl class="meta"><div><dt>Role</dt><dd>Product design, automotive concept</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built in</dt><dd>Figma, plus a coded prototype</dd></div><div><dt>Figma file</dt><dd><a href="https://www.figma.com/design/u3bxgHivWKzXRRAyc86AQ0/">Open in Figma</a></dd></div></dl>
+  <figure class="shot lead full"><img src="../img/milepost/live.jpg" alt="Milepost center display showing a turn in 0.4 miles onto Alexander Ave beside a map of the Golden Gate" width="1440" height="822" loading="lazy" decoding="async"><figcaption>Drive mode: one maneuver on the driver's side, the map gets the rest of the width.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose"><h2>The problem</h2><p>A car's center screen has to work for very different moments: planning a route while parked, following it at speed, and the moment GPS drops. A busy screen costs glances, and a screen that keeps guiding with a bad position can send a driver the wrong way.</p><h2>What I designed</h2><ul><li><strong>Three states with one layout:</strong> compare routes in Park, follow a single cue in Drive, and hold when GPS is lost.</li><li><strong>A driver-side rail</strong> that keeps the next maneuver and voice control in the same place by day, at night, and without GPS.</li><li><strong>A simulator</strong> with controls for gear, lighting, GPS signal, and three screen sizes.</li></ul></div>
+  <div class="pair"><figure class="shot"><img src="../img/milepost/park.jpg" alt="Milepost in Park comparing two routes to Fort Baker by time and distance" width="1000" height="571" loading="lazy" decoding="async"><figcaption>Park: time and distance lead each route option.</figcaption></figure><figure class="shot"><img src="../img/milepost/loss.jpg" alt="Milepost at night with GPS signal lost, showing the last known position" width="1000" height="571" loading="lazy" decoding="async"><figcaption>GPS lost: the turn prompt and arrival time pause.</figcaption></figure></div>
+  <div class="prose"><h2>Decisions that mattered</h2><ol class="key decisions"><li><span class="ball" aria-hidden="true">1</span><span><strong>Plan in Park, glance in Drive.</strong> Route comparison only appears while parked. In Drive, the rail shows one maneuver, its distance, and the lanes.</span></li><li><span class="ball" aria-hidden="true">2</span><span><strong>Show the uncertainty.</strong> When GPS drops, the turn prompt and arrival estimate disappear and spoken cues pause. The map keeps the last known point separate from the planned route, and guidance only resumes once the position matches the route again.</span></li><li><span class="ball" aria-hidden="true">3</span><span><strong>Keep the reach short.</strong> The maneuver and voice control stay on the driver's side at every screen size, and extra width goes to the map. Each touch target is designed to a 16 mm floor for the assumed screen.</span></li></ol></div>
+  <div class="prose"><h2>What informed it</h2><p>Google's Design for Driving guidelines separate the maneuver and trip estimate from map detail. BMW's Panoramic iDrive puts immediate guidance in the driver's line of sight. NHTSA's visual-manual guidance describes how to validate glance time. The Fort Baker route is based on National Park Service maps.</p><h2>Where it stands</h2><p class="note">Milepost is a desktop prototype of a concept. The gear, GPS signal, and trip are simulated, and the map is illustrative. Reach, night brightness, real GPS recovery, and glance behavior would need testing in a car or a driving simulator.</p></div>
+  <div class="prose"><div class="try end"><a class="pill" href="../prototypes/milepost/index.html#bench">Try the simulator</a></div></div>
+</div>
+<div class="wrap"><div class="next"><a href="relay.html" aria-label="Next project: Relay"><span><strong>Relay</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>
