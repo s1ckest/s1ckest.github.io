@@ -16,10 +16,20 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
-<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{if(d.classList.contains("motion")&&!location.hash&&!sessionStorage.getItem("intro")){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})()</script>
 <script src="main.js" defer></script>
 </head>
 <body>
+<div class="intro">
+  <div class="device phone"><div class="screen">
+    <div class="wire" aria-hidden="true"><i style="--x:6%;--y:2.6%;--w:10%;--h:1.6%;--d:0"></i><i style="--x:78%;--y:2.6%;--w:15%;--h:1.6%;--d:1"></i><i style="--x:4%;--y:8.2%;--w:26%;--h:1.8%;--d:2"></i><i class=fill style="--x:5%;--y:12%;--w:40%;--h:4.2%;--d:3"></i><i class=card style="--x:5%;--y:18.4%;--w:90%;--h:4.4%;--d:4"></i><i style="--x:5%;--y:25.4%;--w:14%;--h:1.8%;--d:5"></i><i class=card style="--x:67%;--y:24.3%;--w:28%;--h:4%;--d:6"></i><i class=card style="--x:5%;--y:29.8%;--w:90%;--h:8.9%;--d:7"></i><i class=fill style="--x:9%;--y:32.1%;--w:24%;--h:2.4%;--d:8"></i><i style="--x:9%;--y:35.6%;--w:34%;--h:1.6%;--d:9"></i><i class=fill style="--x:67%;--y:32.1%;--w:24%;--h:2.4%;--d:10"></i><i style="--x:75%;--y:35.6%;--w:16%;--h:1.6%;--d:11"></i><i class=card style="--x:5%;--y:39.9%;--w:90%;--h:9.6%;--d:12"></i><i class=fill style="--x:9%;--y:42.199999999999996%;--w:24%;--h:2.4%;--d:13"></i><i style="--x:9%;--y:45.699999999999996%;--w:34%;--h:1.6%;--d:14"></i><i class=fill style="--x:67%;--y:42.199999999999996%;--w:24%;--h:2.4%;--d:15"></i><i style="--x:75%;--y:45.699999999999996%;--w:16%;--h:1.6%;--d:16"></i><i class=card style="--x:5%;--y:50%;--w:90%;--h:8.9%;--d:17"></i><i class=fill style="--x:9%;--y:52.3%;--w:24%;--h:2.4%;--d:18"></i><i style="--x:9%;--y:55.8%;--w:34%;--h:1.6%;--d:19"></i><i class=fill style="--x:67%;--y:52.3%;--w:24%;--h:2.4%;--d:20"></i><i style="--x:75%;--y:55.8%;--w:16%;--h:1.6%;--d:21"></i><i class=card style="--x:5%;--y:60%;--w:90%;--h:8.9%;--d:22"></i><i class=fill style="--x:9%;--y:62.3%;--w:24%;--h:2.4%;--d:23"></i><i style="--x:9%;--y:65.8%;--w:34%;--h:1.6%;--d:24"></i><i class=fill style="--x:67%;--y:62.3%;--w:24%;--h:2.4%;--d:25"></i><i style="--x:75%;--y:65.8%;--w:16%;--h:1.6%;--d:26"></i><i class=fill style="--x:5%;--y:89.8%;--w:90%;--h:6.2%;--d:27"></i></div>
+    <img class="s1" src="img/fairway/tee-times.jpg" alt="" width="506" height="1100" decoding="async">
+    <img class="s2" src="img/fairway/price-changed.jpg" alt="" width="506" height="1100" decoding="async">
+    <span class="ring" style="--x:81%;--y:57%" aria-hidden="true"></span>
+  </div></div>
+  <p class="intro-cap" aria-hidden="true"><span class="c0">Wireframe</span><span class="c1">Design</span><span class="c2">Down to the error states</span></p>
+  <button class="intro-skip" type="button">Skip intro</button>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="gnav" data-tone="light"><div class="wrap">
   <a class="wordmark" href="index.html" aria-label="Matthew Lee, home">Matthew Lee</a>

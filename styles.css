@@ -103,7 +103,7 @@ main { display: block; }
   box-shadow: inset 0 0 0 calc(var(--w) * 0.005) #3a3a3c, inset 0 0 0 calc(var(--w) * 0.011) #0b0b0c, 0 0 0 1px #2c2c2e, var(--shadow); }
 .device.phone { --w: calc(var(--ph, 560px) * 0.4775); aspect-ratio: 0.4775; }
 .device.phone::after { content: ""; position: absolute; z-index: 3; top: 5.6cqw; left: 50%; width: 27cqw; height: 7.6cqw; border-radius: 9cqw; background: #000; transform: translateX(-50%); }
-.device .screen { position: relative; height: 100%; overflow: hidden; border-radius: 12cqw; background: #f3f2ec; }
+.device .screen { position: relative; height: 100%; overflow: hidden; border-radius: 12cqw; background: #f2f2f7; }
 .device .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .device.tablet { border-radius: calc(var(--w) * 0.038); padding: calc(var(--w) * 0.022); aspect-ratio: 1.315; }
 .device.tablet .screen { border-radius: 1.8cqw; }
@@ -206,6 +206,27 @@ main { display: block; }
 .type-stack i { font: 600 clamp(30px, 3.4vw, 46px)/1.05 var(--font-display); font-style: normal; letter-spacing: -0.035em; }
 .type-stack i:nth-child(2) { color: #aeaeb2; }
 .type-stack i:nth-child(3) { color: #86868b; }
+/* More work as a coverflow (main.js builds it from the bento) */
+.section:has(> .wrap > .cf) { overflow-x: clip; }
+.cf { --cw: min(540px, 72vw); margin-top: clamp(40px, 5vw, 64px); }
+.cf-stage { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: calc(var(--cw) * 0.625 + 48px); perspective: 1600px; touch-action: pan-y; user-select: none; }
+.cf-card { position: absolute; left: calc(50% - var(--cw) / 2); top: 24px; width: var(--cw); aspect-ratio: 16 / 10; overflow: hidden; border-radius: 18px; background: var(--day-2); box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35), 0 0 0 1px var(--line); transition: transform 0.7s var(--ease), opacity 0.5s var(--ease); will-change: transform; }
+.cf-card img { width: 100%; height: 100%; object-fit: cover; object-position: top left; -webkit-user-drag: none; }
+.cf-card.ink { display: grid; background: #000; color: #f5f5f7; }
+.cf-card.ink .type-stack { margin-top: auto; }
+.cf-card[aria-current] { cursor: pointer; }
+.cf-card:not([aria-current]) { cursor: pointer; }
+.cf-info { max-width: 34em; margin: clamp(28px, 3vw, 40px) auto 0; text-align: center; min-height: 9.5em; }
+.cf-info h3 { margin: 0; font: 600 clamp(26px, 2.6vw, 34px)/1.1 var(--font-display); letter-spacing: -0.025em; }
+.cf-info h3 a { color: inherit; }
+.cf-info .kind { margin: 10px 0 0; color: var(--muted); }
+.cf-info .row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; }
+.cf-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; }
+.cf-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); cursor: pointer; transition: background-color 0.25s; }
+.cf-btn:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.cf-btn svg { width: 9px; height: 14px; }
+.cf-count { min-width: 5.5em; text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .motion .cf-info > * { animation: word-in 0.5s var(--ease) both; } .motion .cf-info > :nth-child(2) { animation-delay: 0.05s; } .motion .cf-info > :nth-child(3) { animation-delay: 0.1s; } }
 .legend { margin-top: 24px; font-size: 14px; color: var(--muted); }
 
 .minor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: clamp(56px, 7vw, 88px); padding-top: 32px; border-top: 1px solid var(--line); }
@@ -369,8 +390,103 @@ main { display: block; }
   .motion [data-split] .w { display: inline-block; opacity: 0.45; transform: translateY(0.2em); transition: opacity 0.8s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i) * 55ms); }
   .motion [data-split].in .w { opacity: 1; transform: none; }
 
+  /* ---------- Case pages ----------
+     main.js gives each scene --a: arrival progress (0 when its top is at the bottom of the window,
+     1 when it reaches the top quarter), eased out, plus --q, the same progress unbased. */
+
+  /* Header: the title rises out of its own baseline, then the rest follows in reading order */
+  .motion .case-head h1 { animation: title-in 1.1s var(--ease) both 0.05s; }
+  .motion .case-head .sheet-row { animation: word-in 0.8s var(--ease) both; }
+  .motion .case-head .lede { animation: word-in 0.9s var(--ease) both 0.22s; }
+  .motion .case-head .try { animation: word-in 0.9s var(--ease) both 0.32s; }
+  .motion .case-head .meta > div { animation: word-in 0.9s var(--ease) both; animation-delay: calc(0.4s + var(--k, 0) * 60ms); }
+
+  /* The cover starts tipped back under the title and lies flat as it arrives */
+  .motion .case-head :is(.shot.lead, .lead-plate) { perspective: 1800px; perspective-origin: 50% 0; }
+  .motion .case-head .shot.lead > :is(.frame, img), .motion .case-head .lead-plate > .spec-panel {
+    transform-origin: 50% 0; will-change: transform;
+    transform: rotateX(calc((1 - var(--a, 1)) * 26deg)) scale(calc(0.88 + var(--a, 1) * 0.12));
+  }
+  .motion .case-head .lead-plate { transform: scale(calc(0.94 + var(--a, 1) * 0.06)); transform-origin: 50% 0; }
+  .motion .case-head .lead-plate > .spec-panel { transform: none; }
+
+  /* Screenshots open out of a mask while the image settles from slightly closer in */
+  .motion .case-body .shot:not(:has(.phones)) img {
+    clip-path: inset(calc((1 - var(--a, 1)) * 12%) calc((1 - var(--a, 1)) * 7%) round 20px);
+    transform: scale(calc(1.07 - var(--a, 1) * 0.07));
+  }
+  .motion .case-body .phones { clip-path: inset(calc((1 - var(--a, 1)) * 9%) calc((1 - var(--a, 1)) * 5%) round 28px); }
+  .motion .case-body .phones > * { transform: translateY(calc((1 - var(--a, 1)) * var(--rise, 80px))); }
+  .motion .case-body .phones > :nth-child(2) { --rise: 150px; }
+  .motion .case-body .phones > :nth-child(3) { --rise: 220px; }
+
+  /* Callouts draw in once the screen has settled: the dot, then the line out to the number */
+  .motion .case-body .shot { --pin: clamp(0, (var(--q, 1) - 0.72) * 4, 1); }
+  .motion .case-body .pinned::after { transform: scaleX(var(--pin)); transform-origin: left; }
+  .motion .case-body .pinned.r::after { transform-origin: right; }
+  .motion .case-body .pinned::before { transform: translate(-50%, -50%) scale(var(--pin)); }
+  .motion .case-body .pin { transform: scale(clamp(0, var(--pin) * 1.6 - 0.6, 1)); }
+
+  /* Decisions: the one at reading height stays lit while the others step back */
+  .motion .key.decisions li { transition: opacity 0.5s var(--ease); }
+  .motion .key.decisions.reading li { opacity: 0.32; }
+  .motion .key.decisions.reading li.now { opacity: 1; }
+  .motion .key.decisions .ball { transition: box-shadow 0.5s var(--ease); }
+  .motion .key.decisions li.now .ball { box-shadow: 0 0 0 4px var(--bg), 0 0 0 8px rgb(255 91 31 / 0.25); }
+
+  /* Next project slides in from the left as the page ends */
+  .motion .next a > span:first-child { transform: translateX(calc((1 - var(--a, 1)) * -8vw)); opacity: calc(0.4 + var(--a, 1) * 0.6); }
+
+  /* Home card to case cover: the picture travels between pages */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  ::view-transition-old(root) { animation-duration: 0.25s; }
+  ::view-transition-new(root) { animation-duration: 0.45s; }
+  .vt-off, .vt-off * { view-transition-name: none !important; }
+
+  /* ---------- Intro (home page, once per visit) ----------
+     One phone acts out the headline: a wireframe, the finished screen, then its error state. */
+  .intro-on .intro {
+    display: grid; position: fixed; inset: 0; z-index: 100; grid-template-columns: minmax(0, 6.4em) auto; place-content: center; align-items: center; gap: clamp(32px, 5vw, 80px);
+    padding: var(--nav-h) var(--gutter); background: var(--day-2); color: var(--day-ink);
+    font-size: clamp(36px, 5.2vw, 76px);
+    animation: intro-out 0.65s cubic-bezier(0.65, 0, 0.35, 1) 2.85s forwards;
+  }
+  .intro-on .intro .device { --ph: min(76svh, 680px); font-size: 1rem; animation: phone-in 0.7s var(--ease) both, phone-out 0.7s cubic-bezier(0.65, 0, 0.35, 1) 2.8s forwards; }
+  .intro .wire { position: absolute; inset: 0; background: #f2f2f7; }
+  .intro .wire i { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border-radius: var(--r, 1.2cqw); background: #c7c7cc; transform-origin: left; animation: draw 0.4s var(--ease) both; animation-delay: calc(0.2s + var(--d) * 22ms); }
+  .intro .wire i.card { background: #fff; box-shadow: inset 0 0 0 0.4cqw #c7c7cc; border-radius: 3.5cqw; }
+  .intro .wire i.fill { background: #8e8e93; }
+  .intro .screen img { clip-path: inset(0 0 100% 0); }
+  .intro .s1 { animation: wipe 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.95s forwards; }
+  .intro .s2 { animation: wipe 0.55s cubic-bezier(0.65, 0, 0.35, 1) 1.7s forwards; }
+  .intro .ring { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 31cqw; height: 13cqw; border-radius: 4cqw; box-shadow: 0 0 0 0.9cqw var(--accent), 0 0 0 3cqw rgb(255 91 31 / 0.22); transform: translate(-50%, -50%) scale(0.6); opacity: 0; animation: ring 0.5s var(--ease) 2.2s forwards; }
+  .intro .device { grid-area: 1 / 2; }
+  .intro-cap { grid-area: 1 / 1; display: grid; justify-items: end; text-align: right; margin: 0; font: 600 1em/1.02 var(--font-display); letter-spacing: -0.035em; animation: phone-out 0.6s cubic-bezier(0.65, 0, 0.35, 1) 2.75s forwards; }
+  .intro-cap span { grid-area: 1 / 1; align-self: center; opacity: 0; }
+  .intro-cap .c0, .intro-cap .c1 { color: var(--day-muted); }
+  .intro-cap .c0 { animation: cap 0.75s var(--ease) 0.25s; }
+  .intro-cap .c1 { animation: cap 0.75s var(--ease) 0.98s; }
+  .intro-cap .c2 { animation: cap-hold 0.6s var(--ease) 1.72s forwards; }
+  .intro-skip { position: absolute; right: var(--gutter); bottom: calc(24px + env(safe-area-inset-bottom)); min-height: 44px; padding: 0 18px; border: 0; border-radius: 980px; background: transparent; color: var(--day-muted); font: 500 14px/1 var(--font); cursor: pointer; }
+  .intro-skip:hover { color: var(--day-ink); background: var(--day-line); }
+  .intro.skip, .intro.skip * { animation-duration: 0.35s !important; animation-delay: 0s !important; }
+  .intro.skip { animation-name: intro-out !important; }
+  /* While the intro plays, the hero waits so its own entrance runs after the hand-off */
+  .intro-on.intro-js:not(.intro-done) .hero :is(.w, .lede, .actions, .screen) { animation-play-state: paused; }
+
   html { scroll-behavior: smooth; }
 }
+.intro { display: none; }
+@keyframes title-in { from { clip-path: inset(0 0 100% 0); transform: translateY(0.4em); } to { clip-path: inset(-20% -4% -25% -4%); } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+@keyframes phone-in { from { opacity: 0; transform: translateY(32px) scale(0.96); } }
+@keyframes phone-out { to { opacity: 0; transform: translateY(18svh) scale(0.94); } }
+@keyframes draw { from { transform: scaleX(0); opacity: 0; } }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes ring { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes cap { 0% { opacity: 0; transform: translateY(0.3em); } 25%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-0.3em); } }
+@keyframes cap-hold { from { opacity: 0; transform: translateY(0.3em); } to { opacity: 1; transform: none; } }
 @keyframes word-in { from { opacity: 0; transform: translateY(0.3em); } }
 @keyframes glow-in { from { filter: brightness(0.25); } }
 @media (prefers-reduced-motion: reduce) {
@@ -391,6 +507,10 @@ main { display: block; }
   .hide-sm, .head-actions .pill { display: none; }
   .trio { --ph: min(54svh, 440px); }
   .motion .trio { --spread: 66%; }
+  .intro-on .intro { grid-template-columns: 1fr; justify-items: center; gap: 24px; font-size: clamp(28px, 8vw, 40px); text-align: center; }
+  .intro-on .intro .device { --ph: min(62svh, 520px); }
+  .intro .device { grid-area: 1 / 1; }
+  .intro-cap { grid-area: 2 / 1; justify-items: center; text-align: center; }
   .motion .trio .device { top: 60%; }
   .story .stage { grid-template-columns: 1fr; gap: 24px; justify-items: center; align-content: center; }
   .story .device { justify-self: center; --ph: min(50svh, 440px); }
