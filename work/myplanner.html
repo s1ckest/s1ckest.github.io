@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyPlanner: Planner app for iPad and Mac | Matthew Lee</title>
+<meta name="description" content="A personal planner for iPad and Mac: a day plan, a time-blocked timeline that keeps the plan next to what actually happened, a weekly board, goals, and handwritten notes.">
+<meta property="og:title" content="MyPlanner: Planner app for iPad and Mac | Matthew Lee">
+<meta property="og:description" content="A personal planner for iPad and Mac: a day plan, a time-blocked timeline that keeps the plan next to what actually happened, a weekly board, goals, and handwritten notes.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/myplanner.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/myplanner.html">
+<meta property="og:image" content="https://s1ckest.github.io/img/og/myplanner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 14 of 16</span></div>
+  <h1>MyPlanner</h1>
+  <p class="lede">A personal planner for iPad and Mac that keeps the day's plan next to what actually happened. I built it for my own use, first as a native iPad app and then as a web app that syncs between the two.</p>
+  <div class="try"><a class="pill" href="../apps/myplanner/">Try it live</a><span class="try-note">Opens with a sample week. The interface is in Korean. Anything you add stays in your browser.</span></div>
+  <dl class="meta"><div><dt>Role</dt><dd>Design and development (AI-assisted)</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built with</dt><dd>React, TypeScript, IndexedDB, Supabase, Vitest, Playwright. iPad app in SwiftUI</dd></div><div><dt>Live app</dt><dd><a href="../apps/myplanner/">Try it in your browser</a></dd></div></dl>
+  <figure class="shot lead full"><div class="frame"><img src="../img/myplanner/cover.jpg" alt="MyPlanner on iPad with the day plan next to the month calendar" width="2000" height="1400" decoding="async"></div><figcaption>The day plan next to the month calendar. Each panel keeps its own date, so you can plan next week while looking at today.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose">
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Two panels side by side.</strong> Any two views, such as the day plan and the calendar, each with its own date. The layout is saved per device.</li>
+      <li><strong>A day plan.</strong> The day's goals, a Big 3, and tasks with priority, category, due date, reminders, and repeats. Unfinished tasks move to tomorrow in one tap.</li>
+      <li><strong>Plan and actual.</strong> The timeline has a lane for the plan and a lane for what really happened, plus a compare view with totals for both.</li>
+      <li><strong>The rest of the week.</strong> A weekly board, a month, week, and day calendar that can connect to Google Calendar, goals with habits and streaks, monthly reviews, templates, and handwritten notes with Apple Pencil.</li>
+    </ul>
+  </div>
+  <figure class="shot"><img src="../img/myplanner/compare.jpg" alt="MyPlanner timeline comparing the planned day with what actually happened" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>The compare view: the plan on the left, what happened on the right. The header totals the day: 8 hours planned, 5 hours 45 minutes done, 72%.</figcaption></figure>
+  <div class="prose">
+    <h2>Decisions that mattered</h2>
+    <ol class="key decisions">
+      <li><span class="ball" aria-hidden="true">1</span><span><strong>Keep the plan when the day changes.</strong> Copying the plan into the actual lane leaves the plan untouched, so the comparison at night is honest.</span></li>
+      <li><span class="ball" aria-hidden="true">2</span><span><strong>Save on the device first.</strong> Every change is written to the device right away, so the app works offline and nothing waits on the network.</span></li>
+      <li><span class="ball" aria-hidden="true">3</span><span><strong>Never throw an edit away.</strong> If the iPad and the Mac change different fields of the same task, both changes are kept. If they change the same field, the app shows both versions and lets me pick.</span></li>
+    </ol>
+  </div>
+  <div class="pair">
+    <figure class="shot"><img src="../img/myplanner/dashboard.jpg" alt="MyPlanner dashboard next to goals and challenges" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>The dashboard next to goals. Habit and challenge progress comes from what was actually checked off.</figcaption></figure>
+    <figure class="shot"><img src="../img/myplanner/dark.jpg" alt="MyPlanner in dark mode" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>Dark mode.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <h2>How I worked</h2>
+    <p>I decided what each screen and the sync had to do and built it with AI coding tools. The native iPad version uses only Apple frameworks: SwiftUI, SwiftData, EventKit for the calendar, and PencilKit for handwriting. The web version adds sync between devices through Supabase. Its 48 unit and integration tests run the real database code, including two devices editing the same task, and 9 browser tests cover iPad and Mac screen sizes and offline use.</p>
+    <p>The interface is in Korean because I made it for myself.</p>
+    <h2>Where it stands</h2>
+    <p class="note">Syncing through a live Supabase server, Google sign-in, and the Google Calendar connection are written and tested against a local copy of the database, but not yet against a live server. Apple Pencil and touch behavior still need testing on a real iPad. The demo here runs without an account, so it doesn't sync.</p>
+  </div>
+</div>
+<div class="wrap"><div class="next"><a href="fortunes-edge.html" aria-label="Next project: Fortune's Edge"><span><strong>Fortune's Edge</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>
