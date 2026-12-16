@@ -160,6 +160,24 @@
       near.observe(cf);
     } else imgs.forEach((im) => (im.loading = "eager"));
     addEventListener("resize", () => go(cur));
+    // Show all swaps the carousel back to the full grid, so no project is more than a scroll away
+    const all = document.createElement("button");
+    all.type = "button";
+    all.className = "btn view-all";
+    all.textContent = "Show all";
+    let grid = false;
+    all.addEventListener("click", () => {
+      grid = !grid;
+      if (grid) {
+        cf.replaceWith(bento);
+        bento.querySelectorAll("[data-reveal]").forEach((t) => t.classList.add("in"));
+      } else {
+        bento.replaceWith(cf);
+        go(cur);
+      }
+      all.textContent = grid ? "Show as carousel" : "Show all";
+    });
+    document.getElementById("more-h").after(all);
   }
   const decisions = [...document.querySelectorAll(".key.decisions")];
   // Only the card that was clicked shares its picture with the case cover, so it alone travels.

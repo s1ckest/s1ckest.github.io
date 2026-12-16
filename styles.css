@@ -133,6 +133,17 @@ main { display: block; }
 .tag.shipped { background: var(--accent); color: var(--on-accent); }
 .section-title { font-size: clamp(2.8rem, 6.4vw, 5.6rem); letter-spacing: -0.04em; line-height: 1; }
 .section-lede { margin-top: 16px; max-width: 32em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.33; color: var(--muted); }
+/* Start here: the five projects to open first, one row each */
+.picks { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.picks a { display: grid; grid-template-columns: 9em minmax(0, 1fr) 6em 9px; align-items: center; gap: 6px 24px; min-height: 64px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.picks a:hover { text-decoration: none; }
+.picks strong { font: 600 21px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.picks .what { color: var(--muted); }
+.picks .tags { justify-self: end; }
+.picks svg { width: 9px; height: 14px; color: var(--muted); transition: transform 200ms var(--ease), color 200ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .picks a:hover svg { transform: translateX(3px); color: var(--ink); } }
+.all-link { margin-top: 20px; min-height: 44px; }
+.view-all { margin-top: 20px; }
 
 /* Statement: words light up as the paragraph passes */
 .statement p { max-width: 21em; font: 600 clamp(2rem, 4.8vw, 4.1rem)/1.1 var(--font-display); letter-spacing: -0.035em; }
@@ -509,6 +520,8 @@ main { display: block; }
   .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
 }
 @media (max-width: 734px) {
+  .picks a { grid-template-columns: minmax(0, 1fr) auto 9px; }
+  .picks .what { grid-column: 1 / -1; grid-row: 2; }
   .site-nav { gap: 16px; }
   .hide-sm, .head-actions .pill { display: none; }
   .trio { --ph: min(54svh, 440px); }
