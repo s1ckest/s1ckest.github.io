@@ -442,7 +442,8 @@ main { display: block; }
   ::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
   ::view-transition-old(root) { animation-duration: 0.25s; }
   ::view-transition-new(root) { animation-duration: 0.45s; }
-  .vt-off, .vt-off * { view-transition-name: none !important; }
+  /* Only the descendants: the root must keep its name or the theme circle has nothing to reveal */
+  .vt-off * { view-transition-name: none !important; }
 
   /* ---------- Intro (home page, once per visit) ----------
      One phone acts out the headline: a wireframe, the finished screen, then its error state. */
