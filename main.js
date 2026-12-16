@@ -88,7 +88,6 @@
       a.href = it.href;
       a.setAttribute("aria-label", it.title);
       const art = it.art.cloneNode(true);
-      if (art.tagName === "IMG") art.loading = "eager";
       a.append(art);
       a.addEventListener("click", (e) => {
         if (dragged) return e.preventDefault();
@@ -152,6 +151,14 @@
     }, { passive: false });
     bento.replaceWith(cf);
     go(0);
+    // Cards sit off to the side, so lazy loading alone would leave them blank: load them all once the carousel is near
+    const imgs = [...stage.querySelectorAll("img")];
+    if ("IntersectionObserver" in window) {
+      const near = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { imgs.forEach((im) => (im.loading = "eager")); near.disconnect(); }
+      }, { rootMargin: "1200px 0px" });
+      near.observe(cf);
+    } else imgs.forEach((im) => (im.loading = "eager"));
     addEventListener("resize", () => go(cur));
   }
   const decisions = [...document.querySelectorAll(".key.decisions")];
@@ -175,6 +182,7 @@
     };
     // The key that skips does nothing else, so Space or an arrow does not also scroll the page.
     const skipIt = (e) => { if (e?.type === "keydown" && !e.metaKey && !e.ctrlKey) e.preventDefault(); finish(true); };
+    intro.addEventListener("animationstart", (e) => { if (e.target === intro && e.animationName === "intro-out") root.classList.add("intro-leaving"); });
     intro.addEventListener("animationend", (e) => { if (e.target === intro) finish(false); });
     intro.addEventListener("click", skipIt);
     addEventListener("keydown", skipIt);
