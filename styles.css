@@ -306,6 +306,8 @@ main { display: block; }
 
 .shot { margin: 48px 0 0; }
 .shot img { border-radius: 20px; background: var(--tile); }
+#videos { scroll-margin-top: 96px; }
+.shot video { display: block; width: 100%; height: auto; border-radius: 20px; background: var(--tile); }
 .shot figcaption { margin: 14px 2px 0; max-width: 46em; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .shot.lead .frame { overflow: hidden; border-radius: 28px; background: #1d1d1f; padding: clamp(20px, 5vw, 64px) clamp(20px, 6vw, 88px) 0; }
 .shot.lead img { border-radius: 16px 16px 0 0; }

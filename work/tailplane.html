@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailplane: 3D aircraft explorer for iOS and Android | Matthew Lee</title>
+<meta name="description" content="A phone app for exploring aircraft in 3D on iOS and Android, with a web dashboard for changing what the app says.">
+<meta property="og:title" content="Tailplane: 3D aircraft explorer for iOS and Android | Matthew Lee">
+<meta property="og:description" content="A phone app for exploring aircraft in 3D on iOS and Android, with a web dashboard for changing what the app says.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/tailplane.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/tailplane.html">
+<meta property="og:image" content="https://s1ckest.github.io/img/og/tailplane.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 18 of 18</span></div>
+  <h1>Tailplane</h1>
+  <p class="lede">A phone app for exploring aircraft in 3D. Turn one around, tap a part to learn what it does, or take it all apart. A web dashboard changes what the app says, without a new version of the app.</p>
+  <div class="try"><a class="pill" href="https://github.com/s1ckest/Tailplane/releases/latest/download/Tailplane-android.apk">Download for Android</a><a class="pill" href="#videos">Watch the videos</a><span class="try-note">The Android file (30 MB) is a test build for Android 8 or later. It has run on an emulator, not yet on a real phone, and Android may warn you before installing it. The iPhone version is shown on video, because an iPhone can't install an app from a page like this.</span></div>
+  <dl class="meta"><div><dt>Role</dt><dd>Product direction and decisions. Code and 3D models made with AI</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built with</dt><dd>React Native, Unity, TypeScript, C#, Next.js, Supabase</dd></div><div><dt>Code</dt><dd><a href="https://github.com/s1ckest/Tailplane">GitHub repository</a></dd></div></dl>
+  <figure class="shot lead full"><div class="frame" style="view-transition-name: vt-tailplane"><img src="../img/tailplane/cover.jpg" srcset="../img/tailplane/cover-1200.jpg 1200w, ../img/tailplane/cover.jpg 2000w" sizes="(min-width: 1280px) 1180px, 100vw" alt="Tailplane on three phones: the start screen, the rudder with its explanation, and the airplane taken apart" width="2000" height="1250" decoding="async"></div><figcaption>The start screen and a chosen part on iPhone, and the aircraft taken apart on Android. The aircraft are fictional.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose">
+    <h2 id="videos">See it work</h2>
+  </div>
+  <figure class="shot"><video controls playsinline preload="none" poster="../img/tailplane/video-ios.jpg" width="1280" height="720" aria-label="Demo of the iPhone version, with captions and no sound"><source src="../img/tailplane/demo-ios.mp4" type="video/mp4"></video><figcaption>iPhone version, 77 seconds, captions and no sound. The 3D view, then a sentence going from the dashboard to the app and back. The phone is a recording of the iPhone simulator with the waiting cut out. The dashboard is shown as screenshots from the same run.</figcaption></figure>
+  <figure class="shot"><video controls playsinline preload="none" poster="../img/tailplane/video-android.jpg" width="1280" height="720" aria-label="Demo of the Android version, with captions and no sound"><source src="../img/tailplane/demo-android.mp4" type="video/mp4"></video><figcaption>Android version, 30 seconds, captions and no sound. Recorded on an Android emulator, with the waiting cut out.</figcaption></figure>
+  <div class="prose">
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>A 3D aircraft you can handle.</strong> Turn it, zoom in, tap a point, and the camera moves to that part and lights it up.</li>
+      <li><strong>Short explanations.</strong> One sentence first, then the full text and the source it's based on. The same text can be read without 3D.</li>
+      <li><strong>Works offline.</strong> Three aircraft are included, and new ones can be downloaded to the phone.</li>
+      <li><strong>A dashboard for the content.</strong> Edit a draft, preview it, publish it, and go back to an earlier version, without writing code.</li>
+    </ul>
+  </div>
+  <figure class="shot"><img src="../img/tailplane/dashboard-publish.jpg" alt="The publish dialog in the dashboard, showing the old sentence crossed out above the new one" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Before publishing, the dashboard shows the old and new text side by side.</figcaption></figure>
+  <div class="prose">
+    <h2>Decisions that mattered</h2>
+    <ol class="key decisions">
+      <li><span class="ball" aria-hidden="true">1</span><span><strong>A failed update never costs you the working version.</strong> A download is checked completely before the app switches to it. If anything goes wrong, the old version stays.</span></li>
+      <li><span class="ball" aria-hidden="true">2</span><span><strong>Published versions never change.</strong> Going back publishes a copy of the old version as a new one, so the history stays complete.</span></li>
+      <li><span class="ball" aria-hidden="true">3</span><span><strong>The points come from the model file, not the code.</strong> The file itself says where each point is and how far each part moves, so a new aircraft doesn't need a new version of the app.</span></li>
+    </ol>
+  </div>
+  <figure class="shot"><img src="../img/tailplane/dashboard-hotspots.jpg" alt="Editing the propeller's explanation in the dashboard, next to a drawing of where each point is on the aircraft" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Editing a part. The dashboard reads the points from the 3D file, so nobody types coordinates.</figcaption></figure>
+  <div class="prose">
+    <h2>How I worked</h2>
+    <p>I set the goal, the requirements, and the limits, approved the plan and the design, and made the product decisions. Claude, an AI coding assistant, wrote the code, the tests, and the script that makes the 3D models, and ran the checks. The automated checks cover the content rules, who is allowed to change what in the database, the path from the dashboard to the app, and the 3D view on Android.</p>
+    <p>The full case study, with the problems found and how they were solved, is <a href="https://github.com/s1ckest/Tailplane/blob/main/docs/portfolio/CASE_STUDY.md">on GitHub</a>.</p>
+    <h2>Where it stands</h2>
+    <p class="note">It runs on an iPhone simulator, an Android emulator, and one Mac. It hasn't been tested on a real phone, the dashboard and its database aren't online, and it isn't in any app store. The aircraft are fictional and made for learning. It isn't certified aviation software and must not be used for flight planning or operation.</p>
+  </div>
+</div>
+<div class="wrap"><div class="next"><a href="fairway.html" aria-label="Next project: Fairway"><span><strong>Fairway</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>
