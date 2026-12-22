@@ -444,7 +444,8 @@ main { display: block; }
      main.js adds .reveals itself, so nothing is ever hidden if the script does not run. */
   .motion [data-split] .w { display: inline-block; }
   .reveals [data-reveal]:not(.in), .reveals [data-split]:not(.in) .w { opacity: 0; transform: translateY(30px); }
-  .reveals [data-reveal].in, .reveals [data-split].in .w { transition: opacity 1s var(--ease) var(--wait), transform 1.1s var(--ease) var(--wait); --wait: calc(0.1s + var(--d, 0s)); }
+  /* The fade is even and lasts as long as the rise, so each one turns solid just as it settles; --ease would be done in a quarter second */
+  .reveals [data-reveal].in, .reveals [data-split].in .w { transition: opacity 1.2s cubic-bezier(0.45, 0, 0.55, 1) var(--wait), transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--wait); --wait: calc(0.1s + var(--d, 0s)); }
   .reveals [data-split].in .w { --wait: calc(0.1s + var(--d, 0s) + var(--i) * 55ms); }
 
   /* ---------- Case pages ----------
@@ -485,7 +486,7 @@ main { display: block; }
   .motion .case-body .pin { transform: scale(clamp(0, var(--pin) * 1.6 - 0.6, 1)); }
 
   /* Decisions: the one at reading height stays lit while the others step back */
-  .motion .key.decisions.reading li.in { transition: opacity 0.5s var(--ease), transform 1.1s var(--ease); }
+  .motion .key.decisions.reading li.in { transition: opacity 0.5s var(--ease), transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
   .motion .key.decisions.reading li.in { opacity: 0.32; }
   .motion .key.decisions.reading li.in.now { opacity: 1; }
   .motion .key.decisions .ball { transition: box-shadow 0.5s var(--ease); }
