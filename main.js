@@ -51,10 +51,13 @@
   const statement = document.querySelector(".statement p");
   const words = statement ? split(statement) : [];
 
-  // Case pages: headings and notes reveal as they arrive; the cover, every screenshot and the
+  // Home page: the pinned scenes and the filmstrip fade in as they arrive too.
+  document.querySelectorAll(".story .stage > *, .zoom .stage, .film").forEach((el) => el.setAttribute("data-reveal", ""));
+
+  // Case pages: text and screenshots reveal as they arrive; the cover, every screenshot and the
   // next-project link become scroll scenes so their masks and callouts follow the scroll.
   if (motion) {
-    document.querySelectorAll(".case-body .prose h2, .case-body .key.decisions li, .case-body .stat, .case-body .note")
+    document.querySelectorAll(".case-body .prose > :not(ol), .case-body .key.decisions li, .case-body .stat, .case-body .shot")
       .forEach((el) => el.setAttribute("data-reveal", ""));
     document.querySelectorAll(".case-head .shot.lead, .case-head .lead-plate, .case-body .shot, .next")
       .forEach((el) => el.setAttribute("data-scene", "pass"));
@@ -75,6 +78,7 @@
     const n = items.length;
     const cf = document.createElement("div");
     cf.className = "cf";
+    cf.setAttribute("data-reveal", "");
     cf.setAttribute("role", "region");
     cf.setAttribute("aria-roledescription", "carousel");
     cf.setAttribute("aria-label", "More work");
@@ -210,9 +214,17 @@
 
   const reveal = [...document.querySelectorAll("[data-reveal], [data-split]")];
   if (motion && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -4% 0px", threshold: 0 });
+    root.classList.add("reveals");
+    // Things that arrive together appear one after another. The tall top margin counts whatever a fast scroll skipped as arrived.
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      for (const { isIntersecting, boundingClientRect, target } of entries) {
+        if (!isIntersecting) continue;
+        if (boundingClientRect.bottom > 0) target.style.setProperty("--d", Math.min(i++, 5) * 0.1 + "s");
+        target.classList.add("in");
+        io.unobserve(target);
+      }
+    }, { rootMargin: "99999px 0px -12% 0px" });
     reveal.forEach((el) => io.observe(el));
   } else reveal.forEach((el) => el.classList.add("in"));
 
