@@ -18,6 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
 <script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{if(d.classList.contains("motion")&&!location.hash&&!sessionStorage.getItem("intro")){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})()</script>
 <script src="main.js" defer></script>
+<script src="plane.js" defer></script>
 </head>
 <body>
 <div class="intro">
@@ -152,8 +153,8 @@
   </div>
 </section>
 
-<!-- Tailplane: three phones drifting at different speeds -->
-<section class="night chapter section" aria-labelledby="tailplane-h" data-scene="pass">
+<!-- Tailplane: a 3D airplane to turn and tap (plane.js), which scrolls into the app's own screens -->
+<section class="night chapter section" aria-labelledby="tailplane-h">
   <div class="wrap chapter-head">
     <h2 id="tailplane-h" data-split>Tailplane</h2>
     <div data-reveal>
@@ -161,10 +162,30 @@
       <div class="meta-line"><span class="tags"><span class="tag">Built</span><span class="tag">Solo</span></span><a class="chev" href="work/tailplane.html">Read the case study <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a><a class="chev" href="work/tailplane.html#videos">Watch the videos <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></div>
     </div>
   </div>
-  <div class="drift">
-    <div class="device phone"><div class="screen"><img src="img/tailplane/discover.jpg" alt="Tailplane start screen with a small training airplane" width="506" height="1100" loading="lazy" decoding="async"></div></div>
-    <div class="device phone"><div class="screen"><img src="img/tailplane/part.jpg" alt="The rudder lit up in blue, with a sentence about what it does" width="506" height="1100" loading="lazy" decoding="async"></div></div>
-    <div class="device phone"><div class="screen"><img src="img/tailplane/apart.jpg" alt="The airplane taken apart in 3D, with the name of each part" width="506" height="1100" loading="lazy" decoding="async"></div></div>
+  <div class="flight" data-scene="pin">
+    <div class="stage">
+      <div class="plane">
+        <canvas role="img" aria-label="A 3D model of a small white training airplane. The buttons show each part."></canvas>
+        <div class="dots" aria-hidden="true"></div>
+        <ul class="parts">
+          <li><button type="button" data-part="propeller" aria-expanded="false" aria-controls="part-propeller">Propeller</button><div class="says" id="part-propeller"><p>The propeller pulls the airplane forward.</p></div></li>
+          <li><button type="button" data-part="wing" aria-expanded="false" aria-controls="part-wing">Wing</button><div class="says" id="part-wing"><p>The wing holds the airplane up.</p></div></li>
+          <li><button type="button" data-part="ailerons" aria-expanded="false" aria-controls="part-ailerons">Ailerons</button><div class="says" id="part-ailerons"><p>Ailerons tilt the airplane into a turn.</p></div></li>
+          <li><button type="button" data-part="flaps" aria-expanded="false" aria-controls="part-flaps">Flaps</button><div class="says" id="part-flaps"><p>Flaps let the airplane fly slower.</p></div></li>
+          <li><button type="button" data-part="elevator" aria-expanded="false" aria-controls="part-elevator">Elevator</button><div class="says" id="part-elevator"><p>The elevator points the nose up or down.</p></div></li>
+          <li><button type="button" data-part="rudder" aria-expanded="false" aria-controls="part-rudder">Rudder</button><div class="says" id="part-rudder"><p>The rudder turns the nose left or right.</p></div></li>
+          <li><button type="button" class="take">Take apart</button></li>
+        </ul>
+        <p class="hint">Drag to turn it</p>
+      </div>
+      <div class="screens">
+        <div class="device phone far l"><div class="screen"><img src="img/tailplane/detail.jpg" alt="The page about the airplane, with a button that opens it in 3D" width="506" height="1100" loading="lazy" decoding="async"></div></div>
+        <div class="device phone l"><div class="screen"><img src="img/tailplane/discover.jpg" alt="The start screen, with a small training airplane" width="506" height="1100" loading="lazy" decoding="async"></div></div>
+        <div class="device phone mid"><div class="screen"><img src="img/tailplane/explorer.jpg" alt="The airplane in 3D, with a dot on each part" width="506" height="1100" loading="lazy" decoding="async"></div></div>
+        <div class="device phone r"><div class="screen"><img src="img/tailplane/part.jpg" alt="The rudder lit up in blue, with a sentence about what it does" width="506" height="1100" loading="lazy" decoding="async"></div></div>
+        <div class="device phone far r"><div class="screen"><img src="img/tailplane/apart.jpg" alt="The airplane taken apart in 3D, with the name of each part" width="506" height="1100" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
   </div>
 </section>
 

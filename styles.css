@@ -177,9 +177,32 @@ main { display: block; }
 .zoom-cap { max-width: 30em; text-align: center; font-size: clamp(19px, 1.6vw, 21px); color: var(--muted); }
 .zoom-cap b { color: var(--ink); font-weight: 600; }
 
-/* Flow: three phones drifting at different speeds */
-.drift { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(56px, 7vw, 96px) 0 0; --ph: min(66svh, 600px); overflow-x: clip; }
-.drift .device:nth-child(2) { --ph: min(72svh, 650px); z-index: 1; }
+/* Tailplane: a 3D airplane in a panel, then the app's screens. plane.js adds .ready when the browser can draw it. */
+.screens { display: flex; justify-content: center; align-items: center; gap: var(--gap); padding: clamp(56px, 7vw, 96px) 0 0; overflow-x: clip; }
+.flight { --ph: min(68svh, 600px); --gap: clamp(16px, 2.4vw, 32px); }
+/* These screenshots already show the camera cutout, so the frame doesn't draw a second one over it. */
+.flight .device.phone::after { content: none; }
+.plane { display: none; position: relative; overflow: hidden; background: #25292c; color: #f6f5f2; }
+.flight.ready .plane { display: block; height: min(84svh, 720px); margin: clamp(40px, 5vw, 64px) var(--gutter) 0; border-radius: 28px; }
+.plane canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 0.6s var(--ease); }
+.plane.loaded canvas { opacity: 1; }
+.plane canvas:active { cursor: grabbing; }
+.dots { position: absolute; inset: 0; pointer-events: none; }
+.dot { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; border: 4px solid #fff; background: #1b58b8; transition: opacity 0.2s ease-out; }
+.dot.off { opacity: 0; }
+.parts { position: absolute; left: clamp(20px, 4vw, 56px); top: 50%; display: grid; justify-items: start; gap: 10px; width: 300px; margin: 0; padding: 0; list-style: none; transform: translateY(-50%); pointer-events: none; }
+.parts li { overflow: hidden; border-radius: 24px; background: #33383c; pointer-events: auto; }
+.parts button { display: block; width: 100%; min-height: 46px; padding: 0 22px; border: 0; border-radius: 24px; background: none; color: inherit; font: 600 17px/1.2 var(--font); text-align: left; cursor: pointer; }
+.parts button:focus-visible { outline: 3px solid #9cc1f7; outline-offset: -3px; }
+.parts button[aria-expanded="true"] { color: #9cc1f7; }
+.says { display: grid; grid-template-rows: 0fr; width: 0; visibility: hidden; transition: grid-template-rows 0.45s var(--ease), width 0.45s var(--ease), visibility 0.45s; }
+.says p { min-height: 0; width: 256px; padding: 0 22px; overflow: hidden; font-size: 17px; line-height: 1.4; }
+[aria-expanded="true"] + .says { grid-template-rows: 1fr; width: 256px; visibility: visible; }
+.says p::after { content: ""; display: block; height: 16px; }
+.parts .take { color: #1f2325; background: #f6f5f2; }
+.hint { position: absolute; right: clamp(20px, 3vw, 40px); bottom: 24px; color: #b4b9bb; font-size: 15px; pointer-events: none; transition: opacity 0.4s ease-out; }
+.used .hint { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .parts li:hover { background: #3e4448; } .parts .take:hover { background: #fff; } }
 
 /* Bento of the other projects */
 .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin-top: clamp(40px, 5vw, 64px); }
@@ -393,10 +416,22 @@ main { display: block; }
   .motion .zoom .device { transform: scale(calc(1 + (1 - var(--e, 0)) * var(--zoom, 0.8))); will-change: transform; }
   .motion .zoom-cap { opacity: calc((var(--e, 0) - 0.7) * 4); transform: translateY(calc((1 - var(--e, 0)) * 30px)); }
 
-  /* Flow: phones drift at different rates as the section passes */
-  .motion .drift .device:nth-child(1) { transform: translateY(calc((var(--p, 0.5) - 0.5) * 160px)) rotate(calc((var(--p, 0.5) - 0.5) * -6deg)); }
-  .motion .drift .device:nth-child(2) { transform: translateY(calc((var(--p, 0.5) - 0.5) * -120px)); }
-  .motion .drift .device:nth-child(3) { transform: translateY(calc((var(--p, 0.5) - 0.5) * 220px)) rotate(calc((var(--p, 0.5) - 0.5) * 6deg)); }
+  /* Tailplane: the panel closes down to the size of a phone's screen (--s, from plane.js, so it moves with the airplane),
+     fades into the same view in the app, and the other screens come out from behind it */
+  .motion .flight.ready { height: 360svh; margin-top: clamp(32px, 4vw, 56px); }
+  .motion .flight.ready .stage { position: sticky; top: 0; height: 100svh; overflow: clip; --sw: calc(var(--ph) * 0.445); --sh: calc(var(--ph) * 0.9675);
+    --fade: clamp(0, (var(--p, 0) - 0.62) / 0.08, 1); --out: clamp(0, (var(--p, 0) - 0.68) / 0.2, 1); --o: calc(var(--out) * (2 - var(--out))); }
+  .motion .flight.ready .plane, .motion .flight.ready .screens { position: absolute; inset: calc(var(--nav-h) + 16px) var(--gutter) 24px; height: auto; margin: 0; padding: 0; }
+  .motion .flight.ready .screens { inset-inline: 0; }
+  .motion .flight.ready .plane { z-index: 3; border-radius: 0; opacity: calc(1 - var(--fade));
+    clip-path: inset(calc((100% - var(--sh)) / 2 * var(--s, 0)) calc((100% - var(--sw)) / 2 * var(--s, 0)) round calc(28px + (var(--ph) * 0.0534 - 28px) * var(--s, 0))); }
+  .motion .flight.ready .parts, .motion .flight.ready .hint { opacity: calc(1 - var(--s, 0) * 5); }
+  .motion .flight.ready .used .hint { opacity: 0; }
+  .motion .flight.ready .screens .device { opacity: calc(var(--out) * 12); transform: translateX(calc((1 - var(--o)) * var(--from, 1) * (100% + var(--gap)))); }
+  .motion .flight.ready .screens .mid { opacity: 1; transform: none; z-index: 2; }
+  .motion .flight.ready .screens .l, .motion .flight.ready .screens .r { z-index: 1; }
+  .motion .flight.ready .screens .far { z-index: 0; }
+  .motion .flight.ready .screens .r { --from: -1; } .motion .flight.ready .screens .far.l { --from: 2; } .motion .flight.ready .screens .far.r { --from: -2; }
 
   /* Filmstrip rows travel in opposite directions */
   .motion .film-row:nth-child(1) { transform: translateX(calc(var(--p, 0.5) * -19%)); }
@@ -518,6 +553,14 @@ main { display: block; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile, .tile.third { grid-column: span 1; }
   .tile.full { grid-column: 1 / -1; }
+  .screens .far { display: none; }
+  .parts { left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; transform: none; }
+  .parts li { overflow: visible; }
+  .parts button { min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .says, [aria-expanded="true"] + .says { position: absolute; left: 0; bottom: 100%; width: 100%; padding-bottom: 16px; }
+  .says p { width: auto; padding: 0; text-align: center; }
+  .says p::after { content: none; }
+  .hint { left: 0; right: 0; top: 24px; bottom: auto; text-align: center; }
   .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
 }
 @media (max-width: 734px) {
@@ -539,8 +582,7 @@ main { display: block; }
   .motion .story[data-step="0"] .steps li:nth-child(1), .motion .story[data-step="1"] .steps li:nth-child(2), .motion .story[data-step="2"] .steps li:nth-child(3), .motion .story:not([data-step]) .steps li:nth-child(1) { opacity: 1; }
   .steps li { font-size: 19px; }
   .story .note-line { grid-column: 1; }
-  .drift { --ph: min(50svh, 420px); overflow: hidden; gap: 12px; }
-  .drift .device:nth-child(2) { --ph: min(54svh, 460px); }
+  .flight { --ph: min(60svh, 500px); --gap: 12px; }
   .bento { grid-template-columns: 1fr; }
   .tile, .tile.third, .tile.full { grid-column: 1; }
   .tile.full > a { grid-template-columns: 1fr; }
