@@ -123,7 +123,8 @@ main { display: block; }
 /* Section rhythm and chapter heads */
 .section { padding: clamp(96px, 13vw, 168px) 0; }
 .chapter { padding-top: clamp(96px, 13vw, 168px); }
-.chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; }
+/* The heading column grows to fit its word: Inter, used on Windows, is wider than SF Pro */
+.chapter-head { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; }
 .chapter-head h2 { font-size: clamp(4rem, 12vw, 10rem); letter-spacing: -0.045em; line-height: 0.92; }
 .chapter-head .sub { font-size: clamp(21px, 2.1vw, 28px); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-family: var(--font-display); }
 .chapter-head .sub span { color: var(--muted); }
@@ -404,7 +405,8 @@ main { display: block; }
   .motion .trio .l, .motion .trio .r { opacity: calc(var(--e, 0) * 3 - 0.4); }
   .motion .trio .l { transform: translate(calc(-50% - var(--e, 0) * var(--spread)), calc(-50% + (1 - var(--e, 0)) * 66svh + var(--e, 0) * 3svh)) rotate(calc(var(--e, 0) * -5deg)) scale(0.9); }
   .motion .trio .r { transform: translate(calc(-50% + var(--e, 0) * var(--spread)), calc(-50% + (1 - var(--e, 0)) * 66svh + var(--e, 0) * 3svh)) rotate(calc(var(--e, 0) * 5deg)) scale(0.9); }
-  .motion .hero-cap { position: absolute; left: 50%; top: calc(var(--nav-h) + 3.5svh); width: min(90vw, 34em); transform: translate(-50%, calc((1 - var(--e, 0)) * 24px)); opacity: calc((var(--e, 0) - 0.72) * 4); }
+  /* 57svh is the middle of the phones. They stop growing at 560px, so on tall windows the caption comes down to stay near them */
+  .motion .hero-cap { position: absolute; left: 50%; top: max(var(--nav-h) + 3.5svh, 57svh - 440px); width: min(90vw, 34em); transform: translate(-50%, calc((1 - var(--e, 0)) * 24px)); opacity: calc((var(--e, 0) - 0.72) * 4); }
   .motion .hero h1 .w { display: inline-block; animation: word-in 1.2s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 0.1s); }
   .motion .hero .lede, .motion .hero .actions { animation: word-in 1.2s var(--ease) both 0.55s; }
   .motion .hero .trio .c .screen { animation: glow-in 1.6s var(--ease) both 0.4s; }
