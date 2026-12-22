@@ -315,7 +315,7 @@ main { display: block; }
 .prose { max-width: 44em; }
 .prose h2 { margin: clamp(72px, 9vw, 112px) 0 20px; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; }
 .prose p, .prose ul { color: var(--ink-2); font-size: 19px; line-height: 1.52; }
-.prose p + p { margin-top: 1em; }
+.prose p + p, .prose p + ul { margin-top: 1em; }
 .prose ul { padding-left: 1.1em; margin: 0 0 1em; }
 .prose li { margin-bottom: 0.5em; }
 .prose li::marker { color: var(--accent); }
