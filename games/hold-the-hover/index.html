@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Hold the Hover</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b1a25; overflow: hidden; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; }
+    p { position: fixed; inset: 0; display: grid; place-items: center; margin: 24px; font: 17px system-ui; text-align: center; color: #eef3f5; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="0" aria-label="Hold the Hover, a game that needs sight and a pointer or arrow keys"></canvas>
+  <p id="status" role="status">Loading</p>
+  <script src="Build/908124517b03e49ad2fe7436b5820b36.loader.js"></script>
+  <script>
+    const status = document.getElementById('status'), canvas = document.getElementById('game');
+    createUnityInstance(canvas, {
+      dataUrl: 'Build/b3fadc0ea46e046fa77bccbaa715126b.data.unityweb',
+      frameworkUrl: 'Build/d492b6f992eeda43d0a56341a8e02807.framework.js.unityweb',
+      codeUrl: 'Build/235e9b5472da7deb5884b60cdfde1c19.wasm.unityweb',
+      companyName: "Prototype",
+      productName: "Warning game",
+      productVersion: "1.0",
+    }, (p) => { status.textContent = `Loading ${Math.round(p * 100)}%`; })
+      .then((unity) => { window.unity = unity; status.remove(); canvas.focus(); })
+      .catch(() => { status.textContent = "The game couldn't start in this browser. Try a newer browser or a computer."; });
+  </script>
+</body>
+</html>

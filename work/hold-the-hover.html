@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Hover: Browser game about warnings | Matthew Lee</title>
+<meta name="description" content="A small browser game about a helicopter in rising wind, and what a pilot stops feeling when a computer does the flying.">
+<meta property="og:title" content="Hold the Hover: Browser game about warnings | Matthew Lee">
+<meta property="og:description" content="A small browser game about a helicopter in rising wind, and what a pilot stops feeling when a computer does the flying.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/work/hold-the-hover.html">
+<meta property="og:url" content="https://s1ckest.github.io/work/hold-the-hover.html">
+<meta property="og:image" content="https://s1ckest.github.io/img/og/hold-the-hover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script>(()=>{const d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");let t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<script src="../main.js" defer></script>
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gnav" data-tone="light"><div class="wrap">
+  <a class="wordmark" href="../index.html" aria-label="Matthew Lee, home">Matthew Lee</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="head-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="pill" href="../index.html#contact">Let's talk</a>
+  </div>
+</div></header>
+<main id="main">
+<header class="case-head night"><div class="wrap">
+  <div class="sheet-row"><a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6.5 1.5 1 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Back to all work</a><span class="sheet-no">Project 4 of 19</span></div>
+  <h1>Hold the Hover</h1>
+  <p class="lede">Keep a helicopter over a ship while the wind rises. The computer does the hard work, so your thumb stays calm, even when the helicopter is almost out of control.</p>
+  <div class="try"><a class="pill" href="../games/hold-the-hover/index.html">Play the game</a><span class="try-note">A flight takes 20 seconds. Drag the stick with a finger or the mouse, or use the arrow keys, with the space bar to leave. The game is a 14 MB download and has sound.</span></div>
+  <dl class="meta"><div><dt>Role</dt><dd>Goal, direction, and decisions. Code, 3D models, and sound made with AI</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Built with</dt><dd>Unity, C#, Swift</dd></div><div><dt>Plays on</dt><dd>Web browser</dd></div></dl>
+  <figure class="shot lead full"><div class="frame" style="view-transition-name: vt-hold-the-hover"><img src="../img/hold-the-hover/cover.jpg" srcset="../img/hold-the-hover/cover-1200.jpg 1200w, ../img/hold-the-hover/cover.jpg 2000w" sizes="(min-width: 1280px) 1180px, 100vw" alt="The start screen: a red and white helicopter over a ship's deck, next to the menu" width="2000" height="1250" decoding="async"></div><figcaption>The start screen. The helicopter and its numbers are made up.</figcaption></figure>
+</div></header>
+<div class="wrap case-body">
+  <div class="prose">
+    <h2>The problem</h2>
+    <p>Think of walking a big dog. If you hold the leash, your arm feels every pull. If a robot holds it, your arm feels nothing, even when the robot is almost out of strength.</p>
+    <p>A helicopter flown through a computer can be like that. The pilot asks it to stay in place, and the computer fights the wind. That makes flying easier. But the pilot can no longer feel how close the helicopter is to its limit, so the computer has to say so.</p>
+  </div>
+  <figure class="shot"><img src="../img/hold-the-hover/warning.jpg" alt="The game in strong wind, with a red frame around the screen and the words Little control left" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>The screen warning. It starts when a tenth of the control is left.</figcaption></figure>
+  <div class="prose">
+    <h2>What the chart shows</h2>
+    <p>After each flight, a chart compares two things: how hard your thumb worked and how hard the helicopter worked. The colored gap between them is what you couldn't feel.</p>
+  </div>
+  <div class="pair">
+    <figure class="shot"><img src="../img/hold-the-hover/chart-direct.jpg" alt="Chart with one line for both, rising into the red band. Your thumb felt how hard the helicopter worked." width="1100" height="708" loading="lazy" decoding="async"><figcaption>Direct controls. Your thumb does the work, so it feels the limit coming.</figcaption></figure>
+    <figure class="shot"><img src="../img/hold-the-hover/chart-computer.jpg" alt="Chart where the line of the helicopter rises into the red band while the line of the thumb stays low" width="1100" height="757" loading="lazy" decoding="async"><figcaption>Computer controls. The helicopter reaches its limit while your thumb stays calm.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <p style="margin-top: 32px">Both charts come from the game. A small test program did the steering for these pictures.</p>
+    <h2>What you can try</h2>
+    <ul>
+      <li><strong>Direct or computer controls.</strong> Fly both ways and feel the difference.</li>
+      <li><strong>No warning, a screen warning, or a sound.</strong> See which one you notice in time.</li>
+      <li><strong>Stay or leave.</strong> Every second earns points. Leave too late, and the wind takes the helicopter and the points.</li>
+    </ul>
+  </div>
+  <figure class="shot"><img src="../img/hold-the-hover/after.jpg" alt="After a flight: 138 points, and a chart showing that the player left 1.2 seconds after the warning" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>After a flight. The chart says when control ran low, when you left, and how much time you had.</figcaption></figure>
+  <div class="prose">
+    <h2>How I worked</h2>
+    <p>I set the goal and the limits, played the versions, and decided what had to change. The first version looked too rough, so it got a full 3D scene. The first chart was hard to understand, so it was made simpler. Claude, an AI coding assistant, wrote the code and the tests, and the code that makes the 3D models and the sounds.</p>
+    <h2>Where it stands</h2>
+    <p class="note">The game has been played in a desktop browser and tried in Safari on an iPhone simulator, but not yet on a real phone. There is also an iPhone app with a vibration warning. It builds, but nobody has felt the vibration yet. The game hasn't been tested with a group of people, so it doesn't say which warning is best. The helicopter and its physics are made up for play. This isn't pilot training.</p>
+    <div class="try end"><a class="pill" href="../games/hold-the-hover/index.html">Play the game</a></div>
+  </div>
+</div>
+<div class="wrap"><div class="next"><a href="flow.html" aria-label="Next project: Flow"><span><strong>Flow</strong></span><span class="go" aria-hidden="true">Next project <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7.5 1.5 13 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Want to talk about this project? <a href="mailto:ktf020806@gmail.com">ktf020806@gmail.com</a></span>
+  <span><a href="../index.html#resume">Resume</a>, <a href="https://www.linkedin.com/in/jun02">LinkedIn</a>, <a href="https://github.com/s1ckest">GitHub</a></span>
+</div></footer>
+</body>
+</html>
