@@ -2,6 +2,7 @@
 // Every [data-scene] gets --p (0-1 progress) and --e (eased); CSS turns those into motion.
 //   pin:  progress across a tall section whose stage is sticky
 //   pass: progress while the section crosses the viewport
+// data-steps splits the scroll into steps; data-lead keeps that share of it for --e before the steps begin.
 // Also: theme toggle and word reveals.
 (() => {
   const root = document.documentElement;
@@ -235,7 +236,8 @@
       if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
       const p = s.dataset.scene === "pin" ? clamp(-r.top / Math.max(1, r.height - vh)) : clamp((vh - r.top) / (vh + r.height));
       s.style.setProperty("--p", p.toFixed(4));
-      s.style.setProperty("--e", ease(p).toFixed(4));
+      const lead = +s.dataset.lead || 0;
+      s.style.setProperty("--e", ease(lead ? clamp(p / lead) : p).toFixed(4));
       // Arrival: 0 with the top at the bottom of the window, 1 once it reaches the top quarter.
       const q = clamp((vh - r.top) / (vh * 0.75));
       s.style.setProperty("--q", q.toFixed(4));
@@ -244,7 +246,7 @@
       if (s.classList.contains("hero")) s.classList.toggle("past", p > 0.38);
       const n = +s.dataset.steps;
       if (n) {
-        const step = String(Math.min(n - 1, Math.floor(p * n * 0.999 + 0.0001)));
+        const step = String(Math.min(n - 1, Math.floor(clamp((p - lead) / (1 - lead)) * n * 0.999 + 0.0001)));
         if (s.dataset.step !== step) s.dataset.step = step;
         s.querySelector(".steps")?.style.setProperty("--p", clamp(p * 1.08).toFixed(4));
       }

@@ -157,7 +157,7 @@ main { display: block; }
 .film-row img.p { border-radius: 26px; }
 
 /* Fairway story: the phone changes under three decisions */
-.story .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding: clamp(56px, 8vw, 96px) 0; }
+.story .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(56px, 8vw, 96px); }
 .story .device { justify-self: end; --ph: min(74svh, 660px); }
 .story .screen img { opacity: 0; transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); transform: scale(1.04); }
 .story .screen .mark { opacity: 0; transform: scale(0.4); transition: opacity 0.5s var(--ease) 0.25s, transform 0.7s var(--ease) 0.25s; }
@@ -174,7 +174,10 @@ main { display: block; }
 /* Dayline: full-screen iPad view that settles into its frame */
 .zoom .stage { display: grid; place-items: center; gap: 28px; padding: clamp(48px, 6vw, 80px) 0; overflow: hidden; }
 .zoom .device { --w: min(88vw, 1040px, calc(74svh * 1.315)); }
-.zoom-cap { max-width: 30em; text-align: center; font-size: clamp(19px, 1.6vw, 21px); color: var(--muted); }
+/* Each screen fades in over the one before it, so the iPad never shows an empty frame between two */
+.zoom .screen img + img { opacity: 0; transition: opacity 0.7s var(--ease); }
+.zoom[data-step="1"] .s1, .zoom[data-step="2"] :is(.s1, .s2), .zoom[data-step="3"] .screen img { opacity: 1; }
+.zoom-cap { max-width: min(30em, 100% - 2 * var(--gutter)); text-align: center; font-size: clamp(19px, 1.6vw, 21px); color: var(--muted); }
 .zoom-cap b { color: var(--ink); font-weight: 600; }
 
 /* Tailplane: a 3D airplane in a panel, then the app's screens. plane.js adds .ready when the browser can draw it. */
@@ -408,10 +411,10 @@ main { display: block; }
 
   /* Fairway story: pinned; main.js sets data-step from progress */
   .motion .story { height: 320svh; }
-  .motion .story .stage { position: sticky; top: 0; height: 100svh; padding: var(--nav-h) 0 0; }
+  .motion .story .stage { position: sticky; top: 0; height: 100svh; padding-block: var(--nav-h) 0; }
 
-  /* Dayline: the iPad starts larger than the screen and settles into its frame */
-  .motion .zoom { height: 230svh; }
+  /* Dayline: the iPad starts larger than the screen and settles into its frame, then the screens change */
+  .motion .zoom { height: 450svh; }
   .motion .zoom .stage { position: sticky; top: 0; height: 100svh; padding: var(--nav-h) 0 0; align-content: center; }
   .motion .zoom .device { transform: scale(calc(1 + (1 - var(--e, 0)) * var(--zoom, 0.8))); will-change: transform; }
   .motion .zoom-cap { opacity: calc((var(--e, 0) - 0.7) * 4); transform: translateY(calc((1 - var(--e, 0)) * 30px)); }
