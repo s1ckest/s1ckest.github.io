@@ -1,0 +1,32 @@
+{
+  "collected": null,
+  "scenarios": {
+    "friends-grandmother": {
+      "respondents": 0,
+      "responses": {
+        "casual": 0,
+        "polite": 0,
+        "elder": 0
+      },
+      "comments": []
+    },
+    "bumped": {
+      "respondents": 0,
+      "responses": {
+        "casual": 0,
+        "polite": 0,
+        "humble": 0
+      },
+      "comments": []
+    },
+    "coffee": {
+      "respondents": 0,
+      "responses": {
+        "casual": 0,
+        "polite": 0,
+        "formal": 0
+      },
+      "comments": []
+    }
+  }
+}

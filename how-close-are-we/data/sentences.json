@@ -1,0 +1,470 @@
+{
+  "relationships": [
+    {"id": "friend", "label": "Close friend", "x": 0.76, "y": 0.62},
+    {"id": "sibling", "label": "Younger sibling", "x": 0.86, "y": 0.92},
+    {"id": "mom", "label": "Mom", "x": 0.86, "y": 0.32},
+    {"id": "grandmother", "label": "Grandmother", "x": 0.66, "y": 0.1},
+    {"id": "boss", "label": "Boss", "x": 0.36, "y": 0.24},
+    {"id": "coworker", "label": "New coworker", "x": 0.34, "y": 0.62},
+    {"id": "stranger", "label": "Stranger", "x": 0.08, "y": 0.34}
+  ],
+  "sentences": [
+    {
+      "id": "eat",
+      "english": "Did you eat?",
+      "entries": [
+        {
+          "relationship": "friend",
+          "review": "reviewed",
+          "korean": "밥 먹었어?",
+          "segments": [
+            {"slot": "word", "text": "밥", "kind": "vocabulary", "note": "Everyday word for a meal"},
+            {"slot": "verb", "text": " 먹었", "kind": "verb", "note": "Ate"},
+            {"slot": "end", "text": "어?", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "You're close and about the same age, so casual language feels natural. It can also just mean \"How are you?\""
+        },
+        {
+          "relationship": "sibling",
+          "review": "reviewed",
+          "korean": "밥 먹었어?",
+          "segments": [
+            {"slot": "word", "text": "밥", "kind": "vocabulary", "note": "Everyday word for a meal"},
+            {"slot": "verb", "text": " 먹었", "kind": "verb", "note": "Ate"},
+            {"slot": "end", "text": "어?", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "You're older and you're family, so casual language is usual."
+        },
+        {
+          "relationship": "mom",
+          "review": "reviewed",
+          "korean": "밥 먹었어?",
+          "segments": [
+            {"slot": "word", "text": "밥", "kind": "vocabulary", "note": "Everyday word for a meal"},
+            {"slot": "verb", "text": " 먹었", "kind": "verb", "note": "Ate"},
+            {"slot": "end", "text": "어?", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "She's older, but many people speak casually with their mom. Other families use polite language."
+        },
+        {
+          "relationship": "grandmother",
+          "review": "reviewed",
+          "korean": "식사하셨어요?",
+          "segments": [
+            {"slot": "word", "text": "식사", "kind": "vocabulary", "note": "Polite word for a meal"},
+            {"slot": "verb", "text": "하셨", "kind": "honorific verb", "note": "Had, said with respect for them"},
+            {"slot": "end", "text": "어요?", "kind": "ending", "note": "Polite ending"}
+          ],
+          "context": "You're speaking respectfully to an elder. Some families speak more casually with a grandmother."
+        },
+        {
+          "relationship": "boss",
+          "review": "reviewed",
+          "korean": "식사하셨어요?",
+          "segments": [
+            {"slot": "word", "text": "식사", "kind": "vocabulary", "note": "Polite word for a meal"},
+            {"slot": "verb", "text": "하셨", "kind": "honorific verb", "note": "Had, said with respect for them"},
+            {"slot": "end", "text": "어요?", "kind": "ending", "note": "Polite ending"}
+          ],
+          "context": "You're speaking respectfully to someone in a senior position."
+        },
+        {
+          "relationship": "coworker",
+          "review": "reviewed",
+          "korean": "점심 드셨어요?",
+          "segments": [
+            {"slot": "word", "text": "점심", "kind": "vocabulary", "note": "Lunch"},
+            {"slot": "verb", "text": " 드셨", "kind": "honorific verb", "note": "Ate, in a respectful verb"},
+            {"slot": "end", "text": "어요?", "kind": "ending", "note": "Polite ending"}
+          ],
+          "context": "You don't know each other well yet, so you keep it polite. Asking about lunch is easy small talk at work."
+        },
+        {
+          "relationship": "stranger",
+          "review": "reviewed",
+          "korean": "식사하셨어요?",
+          "segments": [
+            {"slot": "word", "text": "식사", "kind": "vocabulary", "note": "Polite word for a meal"},
+            {"slot": "verb", "text": "하셨", "kind": "honorific verb", "note": "Had, said with respect for them"},
+            {"slot": "end", "text": "어요?", "kind": "ending", "note": "Polite ending"}
+          ],
+          "context": "You'd rarely ask a stranger this. If you did, polite language would be the safe choice."
+        }
+      ]
+    },
+    {
+      "id": "thanks",
+      "english": "Thank you.",
+      "entries": [
+        {
+          "relationship": "friend",
+          "review": "reviewed",
+          "korean": "고마워.",
+          "segments": [
+            {"slot": "word", "text": "고마", "kind": "vocabulary", "note": "Thanks"},
+            {"slot": "end", "text": "워.", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "Between close friends, short and casual feels warm."
+        },
+        {
+          "relationship": "sibling",
+          "review": "reviewed",
+          "korean": "고마워.",
+          "segments": [
+            {"slot": "word", "text": "고마", "kind": "vocabulary", "note": "Thanks"},
+            {"slot": "end", "text": "워.", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "You're older and you're family, so casual language is usual."
+        },
+        {
+          "relationship": "mom",
+          "review": "reviewed",
+          "korean": "고마워.",
+          "segments": [
+            {"slot": "word", "text": "고마", "kind": "vocabulary", "note": "Thanks"},
+            {"slot": "end", "text": "워.", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "Many people thank their mom casually. A big moment might call for something more formal."
+        },
+        {
+          "relationship": "grandmother",
+          "review": "reviewed",
+          "korean": "고맙습니다.",
+          "segments": [
+            {"slot": "word", "text": "고맙", "kind": "vocabulary", "note": "Thanks"},
+            {"slot": "end", "text": "습니다.", "kind": "ending", "note": "Formal polite ending"}
+          ],
+          "context": "The same word a friend would hear, with a formal ending that shows respect."
+        },
+        {
+          "relationship": "boss",
+          "review": "reviewed",
+          "korean": "감사합니다.",
+          "segments": [
+            {"slot": "word", "text": "감사", "kind": "vocabulary", "note": "Gratitude, a more formal word"},
+            {"slot": "end", "text": "합니다.", "kind": "ending", "note": "Formal polite ending"}
+          ],
+          "context": "A more formal word and a formal ending suit a senior person at work."
+        },
+        {
+          "relationship": "coworker",
+          "review": "reviewed",
+          "korean": "감사합니다.",
+          "segments": [
+            {"slot": "word", "text": "감사", "kind": "vocabulary", "note": "Gratitude, a more formal word"},
+            {"slot": "end", "text": "합니다.", "kind": "ending", "note": "Formal polite ending"}
+          ],
+          "context": "You're still getting to know each other, so formal language is a safe start."
+        },
+        {
+          "relationship": "stranger",
+          "review": "reviewed",
+          "korean": "감사합니다.",
+          "segments": [
+            {"slot": "word", "text": "감사", "kind": "vocabulary", "note": "Gratitude, a more formal word"},
+            {"slot": "end", "text": "합니다.", "kind": "ending", "note": "Formal polite ending"}
+          ],
+          "context": "This is what you might say when someone holds a door for you."
+        }
+      ]
+    },
+    {
+      "id": "sorry",
+      "english": "I'm sorry.",
+      "entries": [
+        {
+          "relationship": "friend",
+          "review": "reviewed",
+          "korean": "미안해.",
+          "segments": [
+            {"slot": "word", "text": "미안", "kind": "vocabulary", "note": "Sorry"},
+            {"slot": "end", "text": "해.", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "Casual language can still be a sincere apology between friends."
+        },
+        {
+          "relationship": "sibling",
+          "review": "reviewed",
+          "korean": "미안해.",
+          "segments": [
+            {"slot": "word", "text": "미안", "kind": "vocabulary", "note": "Sorry"},
+            {"slot": "end", "text": "해.", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "You're older and you're family, so casual language is usual."
+        },
+        {
+          "relationship": "mom",
+          "review": "reviewed",
+          "korean": "미안해.",
+          "segments": [
+            {"slot": "word", "text": "미안", "kind": "vocabulary", "note": "Sorry"},
+            {"slot": "end", "text": "해.", "kind": "ending", "note": "Casual ending"}
+          ],
+          "context": "Many people apologize to their mom casually. Others switch to polite language when it's serious."
+        },
+        {
+          "relationship": "grandmother",
+          "review": "reviewed",
+          "korean": "죄송해요.",
+          "also": "죄송합니다.",
+          "segments": [
+            {"slot": "word", "text": "죄송", "kind": "vocabulary", "note": "Sorry, a humbler word"},
+            {"slot": "end", "text": "해요.", "kind": "ending", "note": "Polite ending"}
+          ],
+          "context": "A humbler word for sorry, with a polite ending that still feels close."
+        },
+        {
+          "relationship": "boss",
+          "review": "reviewed",
+          "korean": "죄송합니다.",
+          "also": "죄송해요.",
+          "segments": [
+            {"slot": "word", "text": "죄송", "kind": "vocabulary", "note": "Sorry, a humbler word"},
+            {"slot": "end", "text": "합니다.", "kind": "ending", "note": "Formal polite ending"}
+          ],
+          "context": "A humbler word and a formal ending show that you take it seriously."
+        },
+        {
+          "relationship": "coworker",
+          "review": "reviewed",
+          "korean": "죄송합니다.",
+          "also": "죄송해요.",
+          "segments": [
+            {"slot": "word", "text": "죄송", "kind": "vocabulary", "note": "Sorry, a humbler word"},
+            {"slot": "end", "text": "합니다.", "kind": "ending", "note": "Formal polite ending"}
+          ],
+          "context": "You don't know each other well yet, so formal language is a safe choice."
+        },
+        {
+          "relationship": "stranger",
+          "review": "reviewed",
+          "korean": "죄송합니다.",
+          "also": "죄송해요.",
+          "segments": [
+            {"slot": "word", "text": "죄송", "kind": "vocabulary", "note": "Sorry, a humbler word"},
+            {"slot": "end", "text": "합니다.", "kind": "ending", "note": "Formal polite ending"}
+          ],
+          "context": "This is what you might say after bumping into someone."
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "english": "What's your name?",
+      "entries": [
+        {
+          "relationship": "friend",
+          "review": "reviewed",
+          "korean": "이름이 뭐야?",
+          "segments": [
+            {"slot": "word", "text": "이름", "kind": "vocabulary", "note": "Everyday word for a name"},
+            {"slot": "particle", "text": "이", "kind": "particle", "note": "Marks the subject"},
+            {"slot": "end", "text": " 뭐야?", "kind": "ending", "note": "What is it, said casually"}
+          ],
+          "context": "You already know a close friend's name. This is how you might ask someone your age once you're speaking casually."
+        },
+        {
+          "relationship": "sibling",
+          "review": "reviewed",
+          "korean": "이름이 뭐야?",
+          "segments": [
+            {"slot": "word", "text": "이름", "kind": "vocabulary", "note": "Everyday word for a name"},
+            {"slot": "particle", "text": "이", "kind": "particle", "note": "Marks the subject"},
+            {"slot": "end", "text": " 뭐야?", "kind": "ending", "note": "What is it, said casually"}
+          ],
+          "context": "You already know your sibling's name. This is how you might ask a child."
+        },
+        {
+          "relationship": "mom",
+          "review": "reviewed",
+          "korean": "성함이 어떻게 되세요?",
+          "segments": [
+            {"slot": "word", "text": "성함", "kind": "vocabulary", "note": "Respectful word for a name"},
+            {"slot": "particle", "text": "이", "kind": "particle", "note": "Marks the subject"},
+            {"slot": "end", "text": " 어떻게 되세요?", "kind": "honorific verb", "note": "A softer way to ask, with respect"}
+          ],
+          "context": "You already know your mom's name. This is how you might ask a friend's mom."
+        },
+        {
+          "relationship": "grandmother",
+          "review": "reviewed",
+          "korean": "성함이 어떻게 되세요?",
+          "segments": [
+            {"slot": "word", "text": "성함", "kind": "vocabulary", "note": "Respectful word for a name"},
+            {"slot": "particle", "text": "이", "kind": "particle", "note": "Marks the subject"},
+            {"slot": "end", "text": " 어떻게 되세요?", "kind": "honorific verb", "note": "A softer way to ask, with respect"}
+          ],
+          "context": "You already know your grandmother's name. This is how you might ask someone else's."
+        },
+        {
+          "relationship": "boss",
+          "review": "reviewed",
+          "korean": "성함이 어떻게 되세요?",
+          "segments": [
+            {"slot": "word", "text": "성함", "kind": "vocabulary", "note": "Respectful word for a name"},
+            {"slot": "particle", "text": "이", "kind": "particle", "note": "Marks the subject"},
+            {"slot": "end", "text": " 어떻게 되세요?", "kind": "honorific verb", "note": "A softer way to ask, with respect"}
+          ],
+          "context": "Asking an older or senior person usually takes a respectful word and a softer question."
+        },
+        {
+          "relationship": "coworker",
+          "review": "reviewed",
+          "korean": "이름이 어떻게 되세요?",
+          "also": "성함이 어떻게 되세요?",
+          "segments": [
+            {"slot": "word", "text": "이름", "kind": "vocabulary", "note": "Everyday word for a name"},
+            {"slot": "particle", "text": "이", "kind": "particle", "note": "Marks the subject"},
+            {"slot": "end", "text": " 어떻게 되세요?", "kind": "honorific verb", "note": "A softer way to ask, with respect"}
+          ],
+          "context": "The word for \"name\" is the everyday one, and the softer question keeps it respectful."
+        },
+        {
+          "relationship": "stranger",
+          "review": "reviewed",
+          "korean": "성함이 어떻게 되세요?",
+          "segments": [
+            {"slot": "word", "text": "성함", "kind": "vocabulary", "note": "Respectful word for a name"},
+            {"slot": "particle", "text": "이", "kind": "particle", "note": "Marks the subject"},
+            {"slot": "end", "text": " 어떻게 되세요?", "kind": "honorific verb", "note": "A softer way to ask, with respect"}
+          ],
+          "context": "This is also what you might hear at a front desk or on a customer service call."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "english": "Where are you?",
+      "entries": [
+        {
+          "relationship": "friend",
+          "review": "reviewed",
+          "korean": "어디야?",
+          "segments": [
+            {"slot": "word", "text": "어디", "kind": "vocabulary", "note": "Where"},
+            {"slot": "end", "text": "야?", "kind": "ending", "note": "Are you, said casually"}
+          ],
+          "context": "Two short parts are enough between friends, often in a text."
+        },
+        {
+          "relationship": "sibling",
+          "review": "reviewed",
+          "korean": "어디야?",
+          "segments": [
+            {"slot": "word", "text": "어디", "kind": "vocabulary", "note": "Where"},
+            {"slot": "end", "text": "야?", "kind": "ending", "note": "Are you, said casually"}
+          ],
+          "context": "You're older and you're family, so casual language is usual."
+        },
+        {
+          "relationship": "mom",
+          "review": "reviewed",
+          "korean": "어디야?",
+          "segments": [
+            {"slot": "word", "text": "어디", "kind": "vocabulary", "note": "Where"},
+            {"slot": "end", "text": "야?", "kind": "ending", "note": "Are you, said casually"}
+          ],
+          "context": "Many people ask their mom casually. Other families use polite language."
+        },
+        {
+          "relationship": "grandmother",
+          "review": "reviewed",
+          "korean": "어디 계세요?",
+          "segments": [
+            {"slot": "word", "text": "어디", "kind": "vocabulary", "note": "Where"},
+            {"slot": "end", "text": " 계세요?", "kind": "honorific verb", "note": "Are you, in a verb kept for people you respect"}
+          ],
+          "context": "The verb changes to one kept for people you respect."
+        },
+        {
+          "relationship": "boss",
+          "review": "reviewed",
+          "korean": "어디세요?",
+          "also": "어디 계세요?",
+          "segments": [
+            {"slot": "word", "text": "어디", "kind": "vocabulary", "note": "Where"},
+            {"slot": "end", "text": "세요?", "kind": "honorific ending", "note": "Are you, said with respect"}
+          ],
+          "context": "The respectful ending suits a senior person. You might also explain why you're asking."
+        },
+        {
+          "relationship": "coworker",
+          "review": "reviewed",
+          "korean": "어디세요?",
+          "also": "어디 계세요?",
+          "segments": [
+            {"slot": "word", "text": "어디", "kind": "vocabulary", "note": "Where"},
+            {"slot": "end", "text": "세요?", "kind": "honorific ending", "note": "Are you, said with respect"}
+          ],
+          "context": "Polite and fairly light, as in a message when you're meeting up."
+        },
+        {
+          "relationship": "stranger",
+          "review": "reviewed",
+          "korean": "어디세요?",
+          "also": "어디 계세요?",
+          "segments": [
+            {"slot": "word", "text": "어디", "kind": "vocabulary", "note": "Where"},
+            {"slot": "end", "text": "세요?", "kind": "honorific ending", "note": "Are you, said with respect"}
+          ],
+          "context": "You might ask this on the phone, for example to a delivery driver."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "friends-grandmother",
+      "review": "reviewed",
+      "situation": "You're meeting your friend's grandmother for the first time. You want to ask if she has eaten.",
+      "options": [
+        {"id": "casual", "korean": "밥 먹었어?", "tone": "Casual", "perception": "This would likely sound rude. Casual language with an elder you've just met can feel like talking down to her."},
+        {"id": "polite", "korean": "식사하셨어요?", "tone": "Polite and respectful", "perception": "This is respectful and common. It works with most adults you don't know well."},
+        {"id": "elder", "korean": "진지 잡수셨어요?", "tone": "Special respect for an elder", "perception": "This is very respectful, but people rarely say it now. It may sound old-fashioned."}
+      ]
+    },
+    {
+      "id": "bumped",
+      "review": "reviewed",
+      "situation": "You bump into someone on the subway. You want to say sorry.",
+      "options": [
+        {"id": "casual", "korean": "미안해.", "tone": "Casual", "perception": "A stranger might be offended, because this is how you'd speak to a friend or a child."},
+        {"id": "polite", "korean": "미안합니다.", "tone": "Formal ending, everyday word", "perception": "The ending is polite. Some people, especially older ones, may expect the humbler word for sorry."},
+        {"id": "humble", "korean": "죄송합니다.", "tone": "Formal ending, humbler word", "perception": "This is a safe choice with someone you don't know."}
+      ]
+    },
+    {
+      "id": "coffee",
+      "review": "reviewed",
+      "situation": "A coworker your age brings you coffee. You've worked together for a year.",
+      "options": [
+        {"id": "casual", "korean": "고마워.", "tone": "Casual", "perception": "This is friendly if you've both agreed to speak casually. If you haven't, it may feel sudden."},
+        {"id": "polite", "korean": "고마워요.", "tone": "Polite and warm", "perception": "This is polite and still friendly. Many people would be comfortable with it."},
+        {"id": "formal", "korean": "감사합니다.", "tone": "Formal", "perception": "This is always polite. After a year together, it may keep a little distance."}
+      ]
+    }
+  ],
+  "pronunciations": {
+    "review": "reviewed",
+    "lines": {
+      "밥 먹었어?": "bahp muh-guh-suh?",
+      "식사하셨어요?": "shik-sah-hah-shuh-suh-yo?",
+      "점심 드셨어요?": "jum-shim deu-shuh-suh-yo?",
+      "진지 잡수셨어요?": "jin-jee jahp-soo-shuh-suh-yo?",
+      "고마워.": "go-mah-wuh",
+      "고마워요.": "go-mah-wuh-yo",
+      "고맙습니다.": "go-mahp-seum-nee-dah",
+      "감사합니다.": "gahm-sah-hahm-nee-dah",
+      "미안해.": "mee-ahn-heh",
+      "미안합니다.": "mee-ahn-hahm-nee-dah",
+      "죄송해요.": "jweh-song-heh-yo",
+      "죄송합니다.": "jweh-song-hahm-nee-dah",
+      "이름이 뭐야?": "ee-reu-mee mwuh-yah?",
+      "이름이 어떻게 되세요?": "ee-reu-mee uh-tuh-keh dweh-seh-yo?",
+      "성함이 어떻게 되세요?": "sung-hah-mee uh-tuh-keh dweh-seh-yo?",
+      "어디야?": "uh-dee-yah?",
+      "어디세요?": "uh-dee-seh-yo?",
+      "어디 계세요?": "uh-dee geh-seh-yo?"
+    }
+  }
+}

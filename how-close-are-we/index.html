@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How close are we? | Matthew Lee</title>
+<meta name="description" content="In Korean, who you're talking to can change what you say. Move the person and watch the sentence change.">
+<meta property="og:title" content="How close are we?">
+<meta property="og:description" content="In Korean, who you're talking to can change what you say. Move the person and watch the sentence change.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://s1ckest.github.io/how-close-are-we/">
+<meta property="og:url" content="https://s1ckest.github.io/how-close-are-we/">
+<meta property="og:image" content="https://s1ckest.github.io/how-close-are-we/og.jpg">
+<meta property="og:image:alt" content="The question Did you eat? above its Korean version for a grandmother">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f4f1">
+<link rel="stylesheet" href="fonts/pretendard.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5b1f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%231d1d1f' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<script src="script.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a href="../index.html">Matthew Lee</a>
+  <a href="../index.html#work">All work</a>
+</header>
+
+<main id="main">
+  <p class="drafts wrap" id="drafts" hidden>Local preview. The Korean marked as draft is hidden from visitors. <a href="?visitor">See what visitors see</a></p>
+
+  <section class="explore wrap" aria-labelledby="title">
+    <div class="intro">
+      <h1 id="title">How close are we?</h1>
+      <p>In Korean, who you're talking to can change what you say.</p>
+    </div>
+
+    <p class="message" id="message">Loading the sentences. This page needs JavaScript.</p>
+
+    <div id="stage" hidden>
+      <div class="english">
+        <label class="vh" for="sentence">Sentence</label>
+        <select id="sentence"></select>
+      </div>
+      <p class="korean" id="korean" lang="ko"></p>
+      <ol class="parts" id="parts" aria-label="What each part does"></ol>
+      <p class="context"><strong id="who"></strong> <span id="context"></span></p>
+      <p class="vh" id="status" role="status"></p>
+
+      <p class="hint" id="hint">Move the person. Watch the sentence change.</p>
+      <!-- The field is a pointer shortcut. The radio buttons below it do the same job for everyone. -->
+      <div class="field" id="field" aria-hidden="true">
+        <div class="plane" id="plane">
+          <span class="axis x"></span><span class="axis y"></span>
+          <span class="end older">Older or more senior</span>
+          <span class="end younger">Younger or less senior</span>
+          <span class="end distant">Distant</span>
+          <span class="end close">Close</span>
+          <svg class="tie"><line id="tie" x1="100%" y1="62%" x2="76%" y2="62%"/></svg>
+          <span class="you"><svg viewBox="0 0 40 48"><circle cx="20" cy="12" r="9"/><path d="M3 46c0-11 7-19 17-19s17 8 17 19Z"/></svg><b>You</b></span>
+          <span class="marker" id="marker"><svg viewBox="0 0 40 48"><circle cx="20" cy="12" r="10"/><path d="M2 47c0-12 7-21 18-21s18 9 18 21Z"/></svg></span>
+        </div>
+      </div>
+      <fieldset class="people" aria-describedby="limits">
+        <legend>Or choose who you're talking to</legend>
+        <div id="people"></div>
+      </fieldset>
+      <p class="limits" id="limits">Real relationships don't fit on two lines, and Korean speakers don't all agree. Treat this as a starting point. The pronunciations are close, not exact.</p>
+    </div>
+  </section>
+
+  <section class="try wrap" id="try" aria-labelledby="try-title" hidden>
+    <h2 id="try-title">Try it yourself</h2>
+    <p class="lede">Choose what you'd say. More than one answer can be reasonable.</p>
+    <div id="scenarios"></div>
+  </section>
+
+  <section class="closing wrap" aria-label="Closing">
+    <p class="reflection">The words we choose can reveal how we understand the person in front of us.</p>
+    <p>I grew up speaking Korean, and I now live in the Atlanta area. In English, I can ask anyone "Did you eat?" In Korean, I have to think about who's in front of me first. I made this so you can feel that choice, even if you don't know any Korean.</p>
+    <p>Matthew Lee</p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>Built in HTML, CSS, and JavaScript with Claude Code. Set in Pretendard.</span>
+  <a href="../index.html#work">See all work</a>
+</footer>
+</body>
+</html>
